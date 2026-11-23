@@ -13,7 +13,7 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "start": "node server.js"
+    "start": "node heroku-start.js"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",

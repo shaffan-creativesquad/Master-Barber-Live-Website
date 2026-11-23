@@ -2,7 +2,7 @@ import { createServer } from "node:http";
 import { Readable } from "node:stream";
 
 // Nitro cloudflare-module build output — exports default { fetch(req, env, ctx) }
-const { default: worker } = await import("./dist/server/index.js");
+const { default: worker } = await import("./.output/server/index.mjs");
 
 const PORT = process.env.PORT || 3000;
 
