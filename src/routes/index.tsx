@@ -90,6 +90,7 @@ function Home() {
         </div>
       </section>
 
+      {/* Membership section hidden — uncomment to restore
       <section
         id="membership"
         className="section-bg scroll-mt-28 py-24 md:py-32"
@@ -111,6 +112,7 @@ function Home() {
           </div>
         </div>
       </section>
+      */}
 
       <About />
 

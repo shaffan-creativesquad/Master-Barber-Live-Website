@@ -9,7 +9,7 @@ type NavItem = { href: string; label: string };
 const LEFT_NAV: NavItem[] = [
   { href: "/", label: "Home" },
   { href: "/pricing", label: "Pricing" },
-  { href: "/members-club", label: "Members Club" },
+  // { href: "/members-club", label: "Members Club" }, // hidden
 ];
 
 const RIGHT_NAV: NavItem[] = [
@@ -22,7 +22,7 @@ const ALL_NAV: NavItem[] = [
   { href: "/", label: "Home" },
   { href: "/services", label: "Services" },
   { href: "/pricing", label: "Pricing" },
-  { href: "/members-club", label: "Members Club" },
+  // { href: "/members-club", label: "Members Club" }, // hidden
   { href: "/about", label: "About" },
   { href: "/service-area", label: "Service Area" },
   { href: "/gallery", label: "Gallery" },
@@ -138,12 +138,14 @@ export function SiteHeader() {
                 {item.label}
               </Link>
             ))}
+            {/* Member Login hidden — uncomment to restore
             <Link
               to="/account"
               className="text-[13px] xl:text-[14px] font-bold uppercase tracking-[0.22em] text-cream drop-shadow-[0_1px_6px_rgba(0,0,0,0.85)] transition-colors hover:text-gold"
             >
               {accountLabel}
             </Link>
+            */}
             <Link
               to={BUSINESS.bookingUrl}
               className="inline-flex h-10 items-center justify-center bg-gradient-to-b from-[#7a5a1e] to-[#3d2c0e] px-5 text-[11px] font-semibold uppercase tracking-[0.2em] text-cream/95 shadow-[inset_0_1px_0_rgba(217,176,98,0.55),inset_0_-1px_0_rgba(0,0,0,0.5)] transition hover:brightness-110"
@@ -220,6 +222,7 @@ export function SiteHeader() {
                   </Link>
                 </li>
               ))}
+              {/* Member Login hidden — uncomment to restore
               <li>
                 <Link
                   to="/account"
@@ -229,6 +232,7 @@ export function SiteHeader() {
                   {accountLabel}
                 </Link>
               </li>
+              */}
             </ul>
           </nav>
 

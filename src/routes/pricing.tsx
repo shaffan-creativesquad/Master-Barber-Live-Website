@@ -98,7 +98,7 @@ function PricingPage() {
         </div>
       </section>
 
-      {/* Membership teaser, full width, no background image */}
+      {/* Membership teaser hidden — uncomment to restore
       <section className="bg-ink py-24 md:py-28">
         <div className="container-x">
           <div className="mx-auto max-w-5xl text-center">
@@ -117,6 +117,7 @@ function PricingPage() {
           </div>
         </div>
       </section>
+      */}
 
 
       <div className="mt-0">
@@ -124,7 +125,7 @@ function PricingPage() {
           title="Related pages"
           items={[
             { to: "/services", label: "Service Menu", description: "What each haircut, shave and beard service actually includes." },
-            { to: "/members-club", label: "Members Club", description: "Three tiers of unlimited grooming, cancel any time." },
+            // { to: "/members-club", label: "Members Club", description: "Three tiers of unlimited grooming, cancel any time." }, // hidden
             { to: "/book", label: "Book an Appointment", description: "Pick your shop, service, barber and time in under a minute." },
           ]}
         />
