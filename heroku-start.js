@@ -1,5 +1,28 @@
 import { createServer } from "node:http";
 import { Readable } from "node:stream";
+import { createReadStream, statSync } from "node:fs";
+import { join, extname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __dirname = fileURLToPath(new URL(".", import.meta.url));
+const PUBLIC_DIR = join(__dirname, ".output/public");
+
+const MIME = {
+  ".js": "application/javascript",
+  ".mjs": "application/javascript",
+  ".css": "text/css",
+  ".html": "text/html",
+  ".json": "application/json",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".webp": "image/webp",
+  ".svg": "image/svg+xml",
+  ".ico": "image/x-icon",
+  ".woff": "font/woff",
+  ".woff2": "font/woff2",
+  ".ttf": "font/ttf",
+};
 
 // Nitro cloudflare-module build output — exports default { fetch(req, env, ctx) }
 const { default: worker } = await import("./.output/server/index.mjs");
@@ -7,6 +30,23 @@ const { default: worker } = await import("./.output/server/index.mjs");
 const PORT = process.env.PORT || 3000;
 
 createServer(async (req, res) => {
+  // Serve static files from .output/public first
+  const urlPath = req.url.split("?")[0];
+  const filePath = join(PUBLIC_DIR, urlPath);
+  try {
+    const stat = statSync(filePath);
+    if (stat.isFile()) {
+      const mime = MIME[extname(filePath)] || "application/octet-stream";
+      res.setHeader("Content-Type", mime);
+      res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+      createReadStream(filePath).pipe(res);
+      return;
+    }
+  } catch {
+    // Not a static file — fall through to SSR
+  }
+
+  // SSR via Cloudflare Worker adapter
   try {
     const proto = req.headers["x-forwarded-proto"] || "http";
     const host = req.headers["x-forwarded-host"] || req.headers.host || "localhost";
