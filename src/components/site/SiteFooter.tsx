@@ -77,8 +77,6 @@ export function SiteFooter() {
               <li><Link to="/" className="transition hover:text-gold">Home</Link></li>
               <li><Link to="/services" className="transition hover:text-gold">Services</Link></li>
               <li><Link to="/pricing" className="transition hover:text-gold">Pricing</Link></li>
-              <li><Link to="/members-club" className="transition hover:text-gold">Members Club</Link></li>
-              <li><Link to="/account" className="transition hover:text-gold">Member Sign In</Link></li>
               <li><Link to="/about" className="transition hover:text-gold">About</Link></li>
               <li><Link to="/service-area" className="transition hover:text-gold">Service Area</Link></li>
               <li><Link to="/gallery" className="transition hover:text-gold">Gallery</Link></li>
