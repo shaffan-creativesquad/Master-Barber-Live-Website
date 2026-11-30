@@ -122,17 +122,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       {
         async: true,
-        src: "https://www.googletagmanager.com/gtm.js?id=G-97E6NLCYTX",
-      },
-      {
-        children: `
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-        `,
-      },
-      {
-        async: true,
         src: "https://www.googletagmanager.com/gtm.js?id=GTM-M9462CGZ",
       },
       {
