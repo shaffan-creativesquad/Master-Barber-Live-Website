@@ -87,7 +87,7 @@ function Appointments() {
               <tr key={r.id} className="hover:bg-white/5">
                 <td className="px-4 py-3">
                   <div>{new Date(r.starts_at).toLocaleDateString(undefined, { month: "short", day: "numeric" })}</div>
-                  <div className="text-xs text-cream/50">{new Date(r.starts_at).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}</div>
+                  <div className="text-xs text-cream/50">{new Date(r.starts_at).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/New_York" })}</div>
                 </td>
                 <td className="px-4 py-3">
                   <div>{r.customers?.first_name} {r.customers?.last_name}</div>

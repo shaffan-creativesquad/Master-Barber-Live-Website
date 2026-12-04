@@ -67,7 +67,7 @@ function Dashboard() {
             <Empty>No appointments today.</Empty>
           ) : data.today.map((a) => (
             <Row key={a.id}
-              left={new Date(a.starts_at).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}
+              left={new Date(a.starts_at).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/New_York" })}
               main={`${a.customers?.first_name ?? ""} ${a.customers?.last_name ?? ""}`.trim() || "Guest"}
               sub={`${a.services?.name} · ${a.barbers?.name ?? "Any"} · ${a.locations?.name}`}
               status={a.status as string}
@@ -80,7 +80,7 @@ function Dashboard() {
             <Row key={a.id}
               left={new Date(a.starts_at).toLocaleDateString(undefined, { month: "short", day: "numeric" })}
               main={`${a.customers?.first_name ?? ""} ${a.customers?.last_name ?? ""}`.trim() || "Guest"}
-              sub={`${a.services?.name} · ${a.barbers?.name ?? "Any"} · ${new Date(a.starts_at).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}`}
+              sub={`${a.services?.name} · ${a.barbers?.name ?? "Any"} · ${new Date(a.starts_at).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/New_York" })}`}
               status={a.status as string}
             />
           ))}

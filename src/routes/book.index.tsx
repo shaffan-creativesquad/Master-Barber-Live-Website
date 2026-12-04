@@ -547,7 +547,9 @@ function StepBarberForSlot({ barbers, loading, selected, onSelect, onBack }: { b
 
 function StepDate({ catalog, locationId, value, onSelect, onBack }: { catalog: Catalog; locationId: string; value: string | null; onSelect: (d: string) => void; onBack: () => void }) {
   const [monthOffset, setMonthOffset] = useState(0);
-  const today = new Date();
+  const nyDateStr = new Intl.DateTimeFormat("en-CA", { timeZone: SHOP_TZ }).format(new Date());
+  const [nyY, nyM, nyD] = nyDateStr.split("-").map(Number);
+  const today = new Date(nyY, nyM - 1, nyD);
   const base = new Date(today.getFullYear(), today.getMonth() + monthOffset, 1);
   const year = base.getFullYear();
   const month = base.getMonth();
