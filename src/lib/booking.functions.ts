@@ -22,20 +22,12 @@ function publicClient() {
   });
 }
 
-// ============ Shared availability primitives ============
-// Overlap: [aStart, aEnd) intersects [bStart, bEnd) iff aStart < bEnd && aEnd > bStart.
-// This is the ONE overlap rule used everywhere in the app.
 function overlaps(aStart: number, aEnd: number, bStart: number, bEnd: number) {
   return aStart < bEnd && aEnd > bStart;
 }
 
-type ApptRow = { barber_id: string; starts_at: string; ends_at: string; status: string };
 type BreakRow = { barber_id: string; weekday: number | null; date: string | null; start_time: string; end_time: string };
 type TimeOffRow = { barber_id: string; start_at: string; end_at: string };
-
-function isActive(status: string) {
-  return status !== "cancelled" && status !== "no_show";
-}
 
 function barberHasConflict(
   barberId: string,
@@ -43,19 +35,10 @@ function barberHasConflict(
   slotEnd: number,
   dateISO: string,
   weekday: number,
-  appts: ApptRow[],
   breaks: BreakRow[],
   timeoff: TimeOffRow[],
   tz: string,
 ): { conflict: boolean; reason?: string } {
-  // Existing appointments (any location, a barber cannot be in two places).
-  for (const a of appts) {
-    if (a.barber_id !== barberId || !isActive(a.status)) continue;
-    if (overlaps(slotStart, slotEnd, new Date(a.starts_at).getTime(), new Date(a.ends_at).getTime())) {
-      return { conflict: true, reason: "booked" };
-    }
-  }
-  // Breaks
   for (const br of breaks) {
     if (br.barber_id !== barberId) continue;
     const matchesDate = (br.date && br.date === dateISO) || (br.weekday === weekday && !br.date);
@@ -66,7 +49,6 @@ function barberHasConflict(
     const be = dateAtHM(dateISO, eH, eM, tz);
     if (overlaps(slotStart, slotEnd, bs, be)) return { conflict: true, reason: "break" };
   }
-  // Time off / vacation
   for (const t of timeoff) {
     if (t.barber_id !== barberId) continue;
     if (overlaps(slotStart, slotEnd, new Date(t.start_at).getTime(), new Date(t.end_at).getTime())) {
@@ -176,16 +158,10 @@ export const getAvailability = createServerFn({ method: "POST" })
 
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
-    // Widened window to capture appointments that overlap this day but started earlier.
-    const winStart = new Date(dateAtHM(dateISO, 0, 0) - 86400000).toISOString();
-    const winEnd = new Date(dateAtHM(dateISO, 0, 0) + 2 * 86400000).toISOString();
-
-    const [{ data: svc }, { data: loc }, { data: sched }, apptsRes, { data: hours }, { data: holidays }, breaksRes, timeoffRes, { data: barberLocs }, { data: activeBarbers }] = await Promise.all([
+    const [{ data: svc }, { data: loc }, { data: sched }, { data: hours }, { data: holidays }, breaksRes, timeoffRes, { data: barberLocs }, { data: activeBarbers }] = await Promise.all([
       sb.from("services").select("duration_min,buffer_min").eq("id", data.service_id).single(),
       sb.from("locations").select("id,timezone,active").eq("id", data.location_id).single(),
       supabaseAdmin.from("barber_schedules").select("barber_id,start_time,end_time,location_id,weekday").eq("location_id", data.location_id).eq("weekday", weekday),
-      // Barber-scoped (across ALL locations), a barber can't be double-booked anywhere.
-      supabaseAdmin.from("appointments").select("barber_id,starts_at,ends_at,status").gte("starts_at", winStart).lte("starts_at", winEnd),
       sb.from("location_hours").select("open_time,close_time,closed").eq("location_id", data.location_id).eq("weekday", weekday).single(),
       sb.from("holidays").select("date").or(`location_id.eq.${data.location_id},location_id.is.null`).eq("date", dateISO),
       supabaseAdmin.from("barber_breaks").select("barber_id,weekday,date,start_time,end_time"),
@@ -194,7 +170,6 @@ export const getAvailability = createServerFn({ method: "POST" })
       sb.from("barbers").select("id").eq("active", true),
     ]);
 
-    const appts = (apptsRes.data ?? []) as ApptRow[];
     const breaks = (breaksRes.data ?? []) as BreakRow[];
     const timeoff = (timeoffRes.data ?? []) as TimeOffRow[];
 
@@ -240,7 +215,7 @@ export const getAvailability = createServerFn({ method: "POST" })
         } else if (slotStart < Date.now() + 60 * 60000) {
           disabled = true; reason = "past";
         } else {
-          const c = barberHasConflict(b.barber_id, slotStart, slotEnd, dateISO, weekday, appts, breaks, timeoff, tz);
+          const c = barberHasConflict(b.barber_id, slotStart, slotEnd, dateISO, weekday, breaks, timeoff, tz);
           if (c.conflict) { disabled = true; reason = c.reason; }
         }
 
@@ -347,21 +322,8 @@ async function performBooking(data: BookingInput, memberCustomerId: string | nul
         return s0 >= dateAtHM(dateISO, a.h, a.m, tz) && e0 <= dateAtHM(dateISO, b.h, b.m, tz);
       });
       if (!covered) throw new Error(unavailable);
-      const c = barberHasConflict(barberId, s0, e0, dateISO, weekday, [] as ApptRow[], (breaksRes.data ?? []) as BreakRow[], (timeoffRes.data ?? []) as TimeOffRow[], tz);
+      const c = barberHasConflict(barberId, s0, e0, dateISO, weekday, (breaksRes.data ?? []) as BreakRow[], (timeoffRes.data ?? []) as TimeOffRow[], tz);
       if (c.conflict) throw new Error(unavailable);
-    }
-
-    // Overlap check: any existing appt where existingStart < newEnd AND existingEnd > newStart.
-    const { data: conflict } = await supabaseAdmin
-      .from("appointments")
-      .select("id")
-      .eq("barber_id", barberId)
-      .not("status", "in", "(cancelled,no_show)")
-      .lt("starts_at", ends.toISOString())
-      .gt("ends_at", starts.toISOString())
-      .limit(1);
-    if (conflict && conflict.length > 0) {
-      throw new Error("That slot was just booked. Please pick another time.");
     }
 
     // Signed-in member: customer already resolved server-side, never modified here.
@@ -402,12 +364,7 @@ async function performBooking(data: BookingInput, memberCustomerId: string | nul
       square_card_id: data.square_card_id ?? null,
     }).select("id,starts_at,ends_at,status").single();
 
-    if (aErr) {
-      if (aErr.message.includes("appt_no_overlap")) {
-        throw new Error("That slot was just booked. Please pick another time.");
-      }
-      throw new Error(aErr.message);
-    }
+    if (aErr) throw new Error(aErr.message);
 
     // Confirmation emails — never let a delivery issue fail the booking.
     try {
@@ -477,16 +434,11 @@ export const getBarbersForSlot = createServerFn({ method: "POST" })
 
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
-    const winStart = new Date(dateAtHM(dateISO, 0, 0) - 86400000).toISOString();
-    const winEnd = new Date(dateAtHM(dateISO, 0, 0) + 2 * 86400000).toISOString();
-
-    const [{ data: svc }, { data: loc }, { data: hours }, { data: sched }, apptsRes, breaksRes, timeoffRes, { data: barberLocs }, { data: barbers }] = await Promise.all([
+    const [{ data: svc }, { data: loc }, { data: hours }, { data: sched }, breaksRes, timeoffRes, { data: barberLocs }, { data: barbers }] = await Promise.all([
       sb.from("services").select("duration_min,buffer_min").eq("id", data.service_id).single(),
       sb.from("locations").select("id,active,timezone").eq("id", data.location_id).single(),
       sb.from("location_hours").select("open_time,close_time,closed").eq("location_id", data.location_id).eq("weekday", weekday).single(),
       supabaseAdmin.from("barber_schedules").select("barber_id,start_time,end_time").eq("location_id", data.location_id).eq("weekday", weekday),
-      // Barber-scoped across ALL locations (a barber can only be in one place at a time).
-      supabaseAdmin.from("appointments").select("barber_id,starts_at,ends_at,status").gte("starts_at", winStart).lte("starts_at", winEnd),
       supabaseAdmin.from("barber_breaks").select("barber_id,weekday,date,start_time,end_time"),
       supabaseAdmin.from("barber_time_off").select("barber_id,start_at,end_at"),
       sb.from("barber_locations").select("barber_id,location_id").eq("location_id", data.location_id),
@@ -495,7 +447,6 @@ export const getBarbersForSlot = createServerFn({ method: "POST" })
 
     if (!svc || !loc || !loc.active) return { barbers: [] as Array<{ id: string; name: string; photo_url: string | null; specialty: string | null; experience_years: number | null; bio: string | null; available: boolean; reason?: string }> };
 
-    const appts = (apptsRes.data ?? []) as ApptRow[];
     const breaks = (breaksRes.data ?? []) as BreakRow[];
     const timeoff = (timeoffRes.data ?? []) as TimeOffRow[];
 
@@ -524,11 +475,12 @@ export const getBarbersForSlot = createServerFn({ method: "POST" })
         }
       }
 
+
       if (available) {
-        const c = barberHasConflict(b.id, slotStart, slotEnd, dateISO, weekday, appts, breaks, timeoff, tz);
+        const c = barberHasConflict(b.id, slotStart, slotEnd, dateISO, weekday, breaks, timeoff, tz);
         if (c.conflict) {
           available = false;
-          reason = c.reason === "booked" ? "Already booked" : c.reason === "break" ? "On break" : "On vacation";
+          reason = c.reason === "break" ? "On break" : "On vacation";
         }
       }
 
