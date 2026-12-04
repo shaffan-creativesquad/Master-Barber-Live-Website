@@ -212,7 +212,7 @@ export const getAvailability = createServerFn({ method: "POST" })
 
         if (m < barberStart || m + reserved > barberEnd) {
           disabled = true; reason = "off";
-        } else if (slotStart < Date.now() + 60 * 60000) {
+        } else if (slotStart < Date.now()) {
           disabled = true; reason = "past";
         } else {
           const c = barberHasConflict(b.barber_id, slotStart, slotEnd, dateISO, weekday, breaks, timeoff, tz);
