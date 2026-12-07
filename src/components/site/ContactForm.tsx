@@ -136,7 +136,6 @@ export function ContactForm({ variant = "light", compact = false }: Props) {
             {SERVICES.map((s) => (
               <option key={s.name} value={s.name}>{s.name}, {s.price}</option>
             ))}
-            <option value="Membership">Membership Inquiry, {membershipFromPrice()}/mo</option>
           </select>
           {errors.service && <p className="mt-1 text-xs text-destructive">{errors.service}</p>}
         </div>

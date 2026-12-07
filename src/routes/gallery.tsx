@@ -80,7 +80,7 @@ function GalleryPage() {
         />
       )}
 
-      <CTAFooter heading="Ready for a Chair?" sub="Reserve online in under a minute. Members always get first pick." />
+      <CTAFooter heading="Ready for a Chair?" sub="Reserve online in under a minute." />
     </>
   );
 }

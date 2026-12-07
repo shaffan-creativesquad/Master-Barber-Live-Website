@@ -4,7 +4,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { BUSINESS, membershipFromPrice } from "@/lib/site-data";
 import { SITE_IMAGES } from "@/lib/site-images";
 import { GALLERY_IMAGES } from "@/lib/gallery-images";
-import { Scissors, MapPin, Crown, Sparkles, Award, ShieldCheck } from "lucide-react";
+import { Scissors, MapPin, Sparkles, Award, ShieldCheck } from "lucide-react";
 
 import { ServicesShowcase } from "@/components/site/ServicesShowcase";
 import { LocationsSection } from "@/components/site/LocationsSection";
@@ -68,7 +68,7 @@ function Home() {
             align="center"
             eyebrow="Services & Pricing"
             title={<>The full <span className="two-tone-accent">menu</span>.</>}
-            sub="Transparent prices. Honest timing. Members enjoy unlimited signature haircuts from a flat monthly rate."
+            sub="Transparent prices. Honest timing. Every service priced in full, with no surprises at the chair."
           />
           <div className="mt-14">
             <ServicesShowcase variant="grouped" />
@@ -150,7 +150,7 @@ function Home() {
             align="center"
             eyebrow="FAQ"
             title={<>Answers before <span className="two-tone-accent">you book</span>.</>}
-            sub="Everything regulars usually ask before their first visit, membership upgrade, or shave service."
+            sub="Everything first-time and regular clients usually ask before their visit."
           />
           <div className="mt-12">
             <FAQSection />
@@ -188,8 +188,7 @@ function Hero() {
           </h1>
 
           <p className="mx-auto mt-8 max-w-2xl text-base leading-8 text-cream/82 md:text-lg">
-            Precision haircuts, straight-razor shaves, and memberships built for
-            men who like their barbershop to feel as considered as the result.
+            Precision haircuts and straight-razor shaves, built for men who like their barbershop to feel as considered as the result.
           </p>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
             <a href={BUSINESS.bookingUrl} className="btn-gold">
@@ -208,7 +207,7 @@ function Hero() {
 const KEY_BENEFITS = [
   { icon: Scissors, title: "Master-Level Craft", body: "Classic technique. Modern fades. No rotating chairs." },
   { icon: MapPin, title: "Two Brooklyn Rooms", body: "Park Slope and Downtown Brooklyn, six days a week." },
-  { icon: Crown, title: "Membership Worth It", get body() { return `Unlimited cuts from ${membershipFromPrice()}. Break even in two visits.`; } },
+  { icon: ShieldCheck, title: "Licensed Barbers", body: "Every razor service is done by a licensed barber with a straight edge." },
   { icon: Sparkles, title: "Upscale, Unhurried", body: "Leather, brass, low lighting | private-club energy." },
   { icon: Award, title: "Precision Every Time", body: "Your part, your fade, your finish | remembered." },
   { icon: ShieldCheck, title: "Honest Pricing", body: "Menu prices are what you pay. No upsell games." },
@@ -232,7 +231,7 @@ function About() {
                 service that never feels transactional.
               </p>
               <p className="text-base leading-8 text-cream/72 md:text-lg">
-                Two owner-operated locations. 180+ active members. A room built
+                Two owner-operated locations. Five-plus years in Brooklyn. A room built
                 on warm lighting, deliberate pace, and barbers who remember how
                 you like to leave the chair.
               </p>
@@ -281,7 +280,7 @@ function About() {
             </figure>
 
             <div className="mt-8 grid grid-cols-3 gap-6">
-              <Stat number="180+" label="Members" />
+              <Stat number="05+" label="Years in Brooklyn" />
               <Stat number="02" label="Locations" />
               <Stat number="06" label="Days" />
             </div>

@@ -132,8 +132,7 @@ function ContactPage() {
               <span className="font-display text-xl">{BUSINESS.email}</span>
             </a>
             <p className="max-w-xl text-sm leading-7 text-white/80">
-              We answer emails within one business day. For same-day availability, call the shop directly,
-              members always get first pick of the chair.
+              We answer emails within one business day. For same-day availability, call the shop directly.
             </p>
           </div>
         </div>

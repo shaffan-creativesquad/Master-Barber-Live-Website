@@ -1,5 +1,4 @@
-import { Scissors, MapPin, Crown, Sparkles, Award, ShieldCheck } from "lucide-react";
-import { membershipFromPrice } from "@/lib/site-data";
+import { Scissors, MapPin, Sparkles, Award, ShieldCheck } from "lucide-react";
 
 const getFeatures = () => [
   {
@@ -13,9 +12,9 @@ const getFeatures = () => [
     body: "Park Slope and Downtown Brooklyn. Owner-operated, six days a week.",
   },
   {
-    icon: Crown,
-    title: "Membership Worth It",
-    body: `Unlimited cuts from ${membershipFromPrice()}. Break even in two visits.`,
+    icon: ShieldCheck,
+    title: "Licensed Barbers",
+    body: "Every razor service is done by a licensed barber with a straight edge.",
   },
   {
     icon: Sparkles,

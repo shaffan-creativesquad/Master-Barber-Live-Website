@@ -7,7 +7,7 @@ import { CTAFooter } from "@/components/site/CTAFooter";
 import { RelatedLinks } from "@/components/site/RelatedLinks";
 import { SITE_IMAGES } from "@/lib/site-images";
 import { HAIRCUT_SERVICES, RAZOR_SERVICES, membershipFromPrice } from "@/lib/site-data";
-import { Scissors, Sparkles, ShieldCheck, Clock3 } from "lucide-react";
+import { Scissors, Sparkles, ShieldCheck, Clock3, MapPin } from "lucide-react";
 
 export const Route = createFileRoute("/pricing")({
   head: () => ({
@@ -50,7 +50,7 @@ function PricingPage() {
         <div className="container-x grid grid-cols-1 divide-white/8 py-10 text-center sm:grid-cols-3 sm:divide-x">
           <ValueStat icon={<ShieldCheck className="h-4 w-4" />} label="Menu Prices" value="What you see is what you pay" />
           <ValueStat icon={<Clock3 className="h-4 w-4" />} label="Honest Timing" value="20 – 75 min per service" />
-          <ValueStat icon={<Sparkles className="h-4 w-4" />} label="Members" value={`Unlimited cuts from ${membershipFromPrice()}/mo`} />
+          <ValueStat icon={<MapPin className="h-4 w-4" />} label="Locations" value="Park Slope and Downtown Brooklyn" />
         </div>
       </section>
 

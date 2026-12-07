@@ -7,7 +7,7 @@ type Props = { heading?: string; sub?: string };
 
 export function CTAFooter({
   heading = "Reserve your chair.",
-  sub = "Book your appointment in under a minute. Members always get first pick of every slot at both Brooklyn locations.",
+  sub = "Book your appointment in under a minute at either Brooklyn location. Prefer to talk? Call the shop.",
 }: Props) {
   return (
     <section id="book" className="section-bg relative overflow-hidden bg-ink text-cream">

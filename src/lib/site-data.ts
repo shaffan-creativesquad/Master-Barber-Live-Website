@@ -257,7 +257,7 @@ export const PROCESS = [
 ];
 
 export const TESTIMONIALS = [
-  { quote: "Isaac and his team don't do rushed cuts. It feels like a private club that happens to hand you the best fade in Brooklyn.", name: "Marcus D.", role: "Member since 2021" },
+  { quote: "Isaac and his team don't do rushed cuts. It feels like a private club that happens to hand you the best fade in Brooklyn.", name: "Marcus D.", role: "Client since 2021" },
   { quote: "The membership paid for itself in a month. I stopped in twice a week for line-ups before a wedding and never thought about the bill.", name: "Julian R.", role: "Bedford-Stuyvesant" },
   { quote: "I've been to shops in SoHo that charge double for half the attention. This is the real thing.", name: "Andre P.", role: "Clinton Hill" },
   { quote: "The straight razor shave with hot towels is genuinely the best thirty minutes of my week.", name: "Thomas W.", role: "Fort Greene" },
@@ -267,9 +267,9 @@ export type Faq = { q: string; a: string };
 
 export function getFaqs(now: Date = new Date()): Faq[] {
   return [
-  { q: "What's included in the Bronze Unlimited membership?", a: `Unlimited signature haircuts at either Brooklyn location and priority booking, all for ${membershipFromPrice(now)} per month, billed on your signup day each month (last day in shorter months).` },
-  { q: "What's the difference between Silver and Gold?", a: "Silver adds unlimited beard trims to your haircuts. Gold adds unlimited hot towel shaves, the full house experience." },
-  { q: "Do you take walk-ins?", a: "When a chair is open, yes. We're usually booked out, appointments are the fastest way in, and members always get first choice." },
+  { q: "Can I bring a photo or reference for my haircut?", a: "Absolutely. Bring a reference, describe the finish you want, or ask your barber to choose. Whatever the direction, the work is done at the same deliberate pace." },
+  { q: "Do you offer straight-razor shaves?", a: "Yes. Our hot towel shave is $35, and our hot towel head shave is $35. Every razor service is done by a licensed barber with a straight edge and includes warm lather, hot towels, and a cold finish." },
+  { q: "Do you take walk-ins?", a: "When a chair is open, yes. We're usually booked out, so an appointment is the fastest way in." },
   { q: "How long does an appointment take?", a: "Between 20 and 45 minutes depending on the service. We don't overbook, so you get the full time and full attention." },
   { q: "Where are your shops?", a: "Park Slope at 169 7th Ave and Downtown at 66 Bond St. Both owner-operated and open six days a week, closed Saturdays." },
   { q: "Do you sell gift cards?", a: "Yes, physical and digital, any amount. Ask at the front desk or call either shop." },
