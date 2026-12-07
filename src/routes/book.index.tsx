@@ -652,11 +652,24 @@ function StepTime({ date, slots, loading, selected, onSelect, onBack }: { date: 
 }
 
 function StepCustomer({ state, setState, onBack, onNext, member, onSignOut }: { state: Wizard; setState: React.Dispatch<React.SetStateAction<Wizard>>; onBack: () => void; onNext: () => void; member: { first_name: string; last_name: string } | null; onSignOut: () => void }) {
-  const valid = (member || (state.first_name.trim() && state.last_name.trim() && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(state.email.trim()) && state.phone.trim().length >= 7)) && state.accept_policy;
+  const [submitted, setSubmitted] = useState(false);
+  const errors = {
+    first_name: !state.first_name.trim() ? "First name is required" : "",
+    last_name: !state.last_name.trim() ? "Last name is required" : "",
+    phone: !state.phone.trim() ? "Phone number is required" : state.phone.trim().length < 7 ? "Enter a valid phone number" : "",
+    email: !state.email.trim() ? "Email is required" : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(state.email.trim()) ? "Enter a valid email address" : "",
+    policy: !state.accept_policy ? "You must agree to the cancellation policy" : "",
+  };
+  const valid = (member || (!errors.first_name && !errors.last_name && !errors.phone && !errors.email)) && !errors.policy;
+  function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setSubmitted(true);
+    if (valid) onNext();
+  }
   return (
     <div>
       <SectionTitle eyebrow="Step 6" title="Your details" />
-      <form onSubmit={(e) => { e.preventDefault(); if (valid) onNext(); }} className="mx-auto mt-10 grid max-w-2xl gap-4">
+      <form onSubmit={handleSubmit} className="mx-auto mt-10 grid max-w-2xl gap-4">
         {member ? (
           <div className="rounded-sm border border-gold/30 bg-gold/5 px-4 py-3 text-sm text-cream">
             Booking as <span className="font-semibold">{member.first_name} {member.last_name}</span> ·{" "}
@@ -664,12 +677,12 @@ function StepCustomer({ state, setState, onBack, onNext, member, onSignOut }: { 
           </div>
         ) : (<>
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="First name" value={state.first_name} onChange={(v) => setState((s) => ({ ...s, first_name: v }))} />
-          <Field label="Last name" value={state.last_name} onChange={(v) => setState((s) => ({ ...s, last_name: v }))} />
+          <Field label="First name" value={state.first_name} onChange={(v) => setState((s) => ({ ...s, first_name: v }))} error={submitted ? errors.first_name : ""} />
+          <Field label="Last name" value={state.last_name} onChange={(v) => setState((s) => ({ ...s, last_name: v }))} error={submitted ? errors.last_name : ""} />
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Phone" type="tel" value={state.phone} onChange={(v) => setState((s) => ({ ...s, phone: v }))} />
-          <Field label="Email" type="email" value={state.email} onChange={(v) => setState((s) => ({ ...s, email: v }))} />
+          <Field label="Phone" type="tel" value={state.phone} onChange={(v) => setState((s) => ({ ...s, phone: v }))} error={submitted ? errors.phone : ""} />
+          <Field label="Email" type="email" value={state.email} onChange={(v) => setState((s) => ({ ...s, email: v }))} error={submitted ? errors.email : ""} />
         </div>
         </>)}
         <label className="block">
@@ -677,28 +690,32 @@ function StepCustomer({ state, setState, onBack, onNext, member, onSignOut }: { 
           <textarea rows={3} value={state.notes} onChange={(e) => setState((s) => ({ ...s, notes: e.target.value }))}
             className="w-full rounded-sm border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-cream placeholder:text-cream/30 focus:border-gold focus:outline-none" />
         </label>
-        <label className="mt-2 flex items-start gap-3 text-sm text-cream/70">
-          <input type="checkbox" checked={state.accept_policy} onChange={(e) => setState((s) => ({ ...s, accept_policy: e.target.checked }))}
-            className="mt-1 h-4 w-4 rounded border-white/20 bg-white/5 text-gold focus:ring-gold" />
-          <span>I agree to the 24-hour cancellation policy. A fee may apply for late cancellations or no-shows.</span>
-        </label>
+        <div>
+          <label className="mt-2 flex items-start gap-3 text-sm text-cream/70">
+            <input type="checkbox" checked={state.accept_policy} onChange={(e) => setState((s) => ({ ...s, accept_policy: e.target.checked }))}
+              className="mt-1 h-4 w-4 rounded border-white/20 bg-white/5 text-gold focus:ring-gold" />
+            <span>I agree to the 24-hour cancellation policy. A fee may apply for late cancellations or no-shows.</span>
+          </label>
+          {submitted && errors.policy && <p className="mt-1 text-xs text-red-400">{errors.policy}</p>}
+        </div>
         <div className="mt-4 flex items-center justify-between">
           <button type="button" onClick={onBack} className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.24em] text-cream/60 hover:text-gold">
             <ChevronLeft className="h-4 w-4" /> Back
           </button>
-          <button type="submit" disabled={!valid} className="btn-gold disabled:cursor-not-allowed disabled:opacity-40">Continue</button>
+          <button type="submit" className="btn-gold">Continue</button>
         </div>
       </form>
     </div>
   );
 }
 
-function Field({ label, value, onChange, type = "text" }: { label: string; value: string; onChange: (v: string) => void; type?: string }) {
+function Field({ label, value, onChange, type = "text", error }: { label: string; value: string; onChange: (v: string) => void; type?: string; error?: string }) {
   return (
     <label className="block">
       <span className="mb-2 block text-[10px] font-semibold uppercase tracking-[0.24em] text-cream/60">{label}</span>
-      <input required type={type} value={value} onChange={(e) => onChange(e.target.value)}
-        className="w-full rounded-sm border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-cream placeholder:text-cream/30 focus:border-gold focus:outline-none" />
+      <input type={type} value={value} onChange={(e) => onChange(e.target.value)}
+        className={`w-full rounded-sm border px-4 py-3 text-sm text-cream placeholder:text-cream/30 focus:outline-none bg-white/[0.03] ${error ? "border-red-400 focus:border-red-400" : "border-white/10 focus:border-gold"}`} />
+      {error && <p className="mt-1 text-xs text-red-400">{error}</p>}
     </label>
   );
 }
