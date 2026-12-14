@@ -84,6 +84,7 @@ export function SiteHeader() {
 
   return (
     <>
+      {/* Announcement bar — uncomment to restore
       <Link
         to="/book"
         search={{ service: "First Haircut $20" }}
@@ -93,18 +94,19 @@ export function SiteHeader() {
         <span>Book Now</span>
         <span aria-hidden="true" className="ml-2">→</span>
       </Link>
+      */}
 
       <header
         className={
-          "fixed inset-x-0 top-10 z-50 transition-all duration-300 " +
+          "fixed inset-x-0 top-0 z-50 transition-all duration-300 " +
           (scrolled
             ? "border-b border-white/8 bg-ink/75 backdrop-blur-2xl"
             : "bg-gradient-to-b from-ink/55 via-ink/20 to-transparent")
         }
       >
-        <div className={"container-wide flex items-center justify-between transition-all duration-300 " + headerHeight + " lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-16 xl:gap-24"}>
+        <div className={"container-wide flex items-center justify-between transition-all duration-300 " + headerHeight + " lg:justify-center lg:gap-12 xl:gap-16"}>
           {/* LEFT NAV */}
-          <nav aria-label="Primary" className="hidden lg:flex items-center gap-6 xl:gap-8 justify-self-end">
+          <nav aria-label="Primary" className="hidden lg:flex items-center gap-6 xl:gap-8">
             {LEFT_NAV.map((item) => (
               <Link
                 key={item.href + item.label}
@@ -117,7 +119,7 @@ export function SiteHeader() {
           </nav>
 
           {/* CENTER LOGO */}
-          <Link to="/" className="justify-self-center flex items-center justify-center" aria-label="Master Barber NYC home">
+          <Link to="/" className="flex items-center justify-center" aria-label="Master Barber NYC home">
             <img
               src={LOGO_URL}
               alt="Master Barber NYC barbershop logo"
@@ -128,7 +130,7 @@ export function SiteHeader() {
           </Link>
 
           {/* RIGHT NAV + CTA */}
-          <nav aria-label="Secondary" className="hidden lg:flex items-center gap-6 xl:gap-8 justify-self-start">
+          <nav aria-label="Secondary" className="hidden lg:flex items-center gap-6 xl:gap-8">
             {RIGHT_NAV.map((item) => (
               <Link
                 key={item.href + item.label}
