@@ -4,9 +4,9 @@ import { ARTICLES, getArticle } from "@/lib/blog-content";
 import { SITE_IMAGES } from "@/lib/site-images";
 import { breadcrumbSchema } from "@/lib/seo-schema";
 
-const SITE = "https://masterbarbernyc.com";
+const SITE = "https://www.masterbarbernyc.com";
 const OG_IMAGE =
-  "https://masterbarbernyc.com/__l5e/assets-v1/fea6915e-fa05-47a9-bec3-aef514cf96bd/og-preview.webp";
+  "https://www.masterbarbernyc.com/__l5e/assets-v1/fea6915e-fa05-47a9-bec3-aef514cf96bd/og-preview.webp";
 
 export const Route = createFileRoute("/blog/$slug")({
   loader: ({ params }) => {

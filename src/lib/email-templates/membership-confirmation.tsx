@@ -35,7 +35,7 @@ const Email = ({
   nextBillingDate = '',
   memberCode = '',
   cardLast4 = '',
-  accountUrl = 'https://masterbarbernyc.com/account',
+  accountUrl = 'https://www.masterbarbernyc.com/account',
 }: Props) => (
   <Html lang="en" dir="ltr">
     <Head />
@@ -117,7 +117,7 @@ export const template = {
     nextBillingDate: 'September 10, 2026',
     memberCode: 'MB-1042',
     cardLast4: '1111',
-    accountUrl: 'https://masterbarbernyc.com/account',
+    accountUrl: 'https://www.masterbarbernyc.com/account',
     }
   },
 } satisfies TemplateEntry

@@ -9,9 +9,9 @@ export const Route = createFileRoute("/privacy")({
       { name: "description", content: "How Master Barber NYC collects, uses and protects the information you share when you book an appointment or contact our Brooklyn barbershop." },
       { property: "og:title", content: "Privacy Policy | Master Barber NYC" },
       { property: "og:description", content: "Read our privacy policy." },
-      { property: "og:url", content: "https://masterbarbernyc.com/privacy" },
+      { property: "og:url", content: "https://www.masterbarbernyc.com/privacy" },
     ],
-    links: [{ rel: "canonical", href: "https://masterbarbernyc.com/privacy" }],
+    links: [{ rel: "canonical", href: "https://www.masterbarbernyc.com/privacy" }],
   }),
   component: PrivacyPage,
 });

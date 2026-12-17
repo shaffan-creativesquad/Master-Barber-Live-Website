@@ -24,9 +24,9 @@ export const Route = createFileRoute("/book/")({
       { name: "description", content: "Reserve a chair at Master Barber NYC. Choose your location, service, barber and time in under a minute." },
       { property: "og:title", content: "Book an Appointment | Master Barber NYC" },
       { property: "og:description", content: "Reserve a chair at Master Barber NYC." },
-      { property: "og:url", content: "https://masterbarbernyc.com/book" },
+      { property: "og:url", content: "https://www.masterbarbernyc.com/book" },
     ],
-    links: [{ rel: "canonical", href: "https://masterbarbernyc.com/book" }],
+    links: [{ rel: "canonical", href: "https://www.masterbarbernyc.com/book" }],
   }),
   component: BookPage,
 });

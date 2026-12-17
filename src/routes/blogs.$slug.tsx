@@ -4,8 +4,8 @@ import { ARTICLES, getArticle } from "@/lib/blog-content";
 import { getPublicBlogPost, parseMd, type DbPost } from "@/lib/blog.functions";
 import type { ArticleBlock } from "@/lib/blog-content";
 
-const SITE = "https://masterbarbernyc.com";
-const OG_IMAGE = "https://masterbarbernyc.com/__l5e/assets-v1/fea6915e-fa05-47a9-bec3-aef514cf96bd/og-preview.webp";
+const SITE = "https://www.masterbarbernyc.com";
+const OG_IMAGE = "https://www.masterbarbernyc.com/__l5e/assets-v1/fea6915e-fa05-47a9-bec3-aef514cf96bd/og-preview.webp";
 
 type LoaderData =
   | { source: "db"; post: DbPost }
@@ -34,7 +34,7 @@ export const Route = createFileRoute("/blogs/$slug")({
     const ogTitle = loaderData.source === "db" ? loaderData.post.title : loaderData.article.title;
     return {
       meta: [
-        { title: `${title} | Master Barber NYC Journal` },
+        { title: title },
         { name: "description", content: description },
         { property: "og:title", content: ogTitle },
         { property: "og:description", content: description },

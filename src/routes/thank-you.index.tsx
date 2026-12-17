@@ -10,9 +10,9 @@ export const Route = createFileRoute("/thank-you/")({
       { name: "robots", content: "noindex" },
       { property: "og:title", content: "Thank You | Master Barber NYC" },
       { property: "og:description", content: "Your request was received." },
-      { property: "og:url", content: "https://masterbarbernyc.com/thank-you" },
+      { property: "og:url", content: "https://www.masterbarbernyc.com/thank-you" },
     ],
-    links: [{ rel: "canonical", href: "https://masterbarbernyc.com/thank-you" }],
+    links: [{ rel: "canonical", href: "https://www.masterbarbernyc.com/thank-you" }],
   }),
   component: ThankYou,
 });

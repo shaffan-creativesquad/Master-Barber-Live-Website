@@ -1813,7 +1813,7 @@ export const updateCustomerPhone = createServerFn({ method: "POST" })
 
 // ---------------- Billing setup invites ----------------
 
-const SITE_ORIGIN = "https://masterbarbernyc.com";
+const SITE_ORIGIN = "https://www.masterbarbernyc.com";
 
 /**
  * Builds a one-click sign-in link to the member account page, creating the

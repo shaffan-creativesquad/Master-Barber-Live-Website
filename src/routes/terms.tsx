@@ -9,9 +9,9 @@ export const Route = createFileRoute("/terms")({
       { name: "description", content: "The terms that apply when you use the Master Barber NYC website or visit our shop." },
       { property: "og:title", content: "Terms & Conditions | Master Barber NYC" },
       { property: "og:description", content: "Terms of use for our website and services." },
-      { property: "og:url", content: "https://masterbarbernyc.com/terms" },
+      { property: "og:url", content: "https://www.masterbarbernyc.com/terms" },
     ],
-    links: [{ rel: "canonical", href: "https://masterbarbernyc.com/terms" }],
+    links: [{ rel: "canonical", href: "https://www.masterbarbernyc.com/terms" }],
   }),
   component: TermsPage,
 });

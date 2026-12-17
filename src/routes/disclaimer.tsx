@@ -9,9 +9,9 @@ export const Route = createFileRoute("/disclaimer")({
       { name: "description", content: "General disclaimer covering the information, pricing and grooming services published on the Master Barber NYC website in Brooklyn, NY." },
       { property: "og:title", content: "Disclaimer | Master Barber NYC" },
       { property: "og:description", content: "Read our general service and website disclaimer." },
-      { property: "og:url", content: "https://masterbarbernyc.com/disclaimer" },
+      { property: "og:url", content: "https://www.masterbarbernyc.com/disclaimer" },
     ],
-    links: [{ rel: "canonical", href: "https://masterbarbernyc.com/disclaimer" }],
+    links: [{ rel: "canonical", href: "https://www.masterbarbernyc.com/disclaimer" }],
   }),
   component: DisclaimerPage,
 });

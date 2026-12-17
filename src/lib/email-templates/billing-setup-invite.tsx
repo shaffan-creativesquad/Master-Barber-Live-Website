@@ -29,7 +29,7 @@ const Email = ({
   amount = '',
   dueDate = '',
   billingDay = '10th',
-  signInUrl = 'https://masterbarbernyc.com/account',
+  signInUrl = 'https://www.masterbarbernyc.com/account',
 }: Props) => (
   <Html lang="en" dir="ltr">
     <Head />
@@ -80,7 +80,7 @@ export const template = {
     planName: 'Silver Unlimited',
     amount: `${getMemberships().find((m) => m.id === 'silver-monthly')?.price ?? ''}/mo`,
     dueDate: 'September 10, 2026',
-    signInUrl: 'https://masterbarbernyc.com/account',
+    signInUrl: 'https://www.masterbarbernyc.com/account',
     }
   },
 } satisfies TemplateEntry

@@ -123,7 +123,7 @@ export const createSquareMembership = createServerFn({ method: "POST" })
           }),
           memberCode: customerRow?.member_code ?? "",
           cardLast4: card.last4 ?? "",
-          accountUrl: "https://masterbarbernyc.com/account",
+          accountUrl: "https://www.masterbarbernyc.com/account",
         },
         idempotencyKey: `membership-confirmation-${subscription.id}`,
       });

@@ -295,9 +295,9 @@ export const POSTS = [
   { slug: "beard-oil-truth", title: "The Truth About Beard Oil (From Someone Who Sells It)", excerpt: "What beard oil actually does, when it's a waste of money, and the three we keep on the counter.", date: "January 30, 2026", readTime: "6 min" },
 ];
 
-export const SITE_URL = "https://masterbarbernyc.com";
+export const SITE_URL = "https://www.masterbarbernyc.com";
 export const OG_IMAGE =
-  "https://masterbarbernyc.com/__l5e/assets-v1/fea6915e-fa05-47a9-bec3-aef514cf96bd/og-preview.webp";
+  "https://www.masterbarbernyc.com/__l5e/assets-v1/fea6915e-fa05-47a9-bec3-aef514cf96bd/og-preview.webp";
 
 /** NYC sales tax, added on top of membership and booking charges (not tips). */
 export const SALES_TAX_RATE = 0.08875;

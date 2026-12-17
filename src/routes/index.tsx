@@ -34,12 +34,12 @@ export const Route = createFileRoute("/")({
         content:
           `Master Barber NYC, Brooklyn's high-end barbershop with two locations. Precision cuts, hot towel shaves and unlimited-cut memberships from ${membershipFromPrice()}/month.`,
       },
-      { property: "og:url", content: "https://masterbarbernyc.com/" },
-      { property: "og:image", content: "https://masterbarbernyc.com/__l5e/assets-v1/fea6915e-fa05-47a9-bec3-aef514cf96bd/og-preview.webp" },
-      { name: "twitter:image", content: "https://masterbarbernyc.com/__l5e/assets-v1/fea6915e-fa05-47a9-bec3-aef514cf96bd/og-preview.webp" },
+      { property: "og:url", content: "https://www.masterbarbernyc.com/" },
+      { property: "og:image", content: "https://www.masterbarbernyc.com/__l5e/assets-v1/fea6915e-fa05-47a9-bec3-aef514cf96bd/og-preview.webp" },
+      { name: "twitter:image", content: "https://www.masterbarbernyc.com/__l5e/assets-v1/fea6915e-fa05-47a9-bec3-aef514cf96bd/og-preview.webp" },
     ],
     links: [
-      { rel: "canonical", href: "https://masterbarbernyc.com/" },
+      { rel: "canonical", href: "https://www.masterbarbernyc.com/" },
       { rel: "preload", as: "image", href: SITE_IMAGES.about, fetchPriority: "high" },
     ],
     scripts: [

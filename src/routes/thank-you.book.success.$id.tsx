@@ -19,7 +19,7 @@ export const Route = createFileRoute("/thank-you/book/success/$id")({
       { property: "og:title", content: "Appointment Confirmed | Master Barber NYC" },
       { property: "og:description", content: "Your appointment at Master Barber NYC is confirmed." },
     ],
-    links: [{ rel: "canonical", href: "https://masterbarbernyc.com/thank-you/book/success" }],
+    links: [{ rel: "canonical", href: "https://www.masterbarbernyc.com/thank-you/book/success" }],
   }),
   loader: async ({ context, params }) => {
     const opts = bookingConfirmationOptions(params.id);
