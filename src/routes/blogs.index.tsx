@@ -71,7 +71,7 @@ function BlogsPage() {
           {combined.map((post) => (
             <li key={post.slug} className="group">
               <Link to="/blogs/$slug" params={{ slug: post.slug }} className="block">
-                <div className="aspect-[4/3] overflow-hidden rounded-md border border-white/8 bg-muted">
+                <div className="aspect-video overflow-hidden rounded-md border border-white/8 bg-muted">
                   {post.coverUrl ? (
                     <img
                       src={post.coverUrl}
