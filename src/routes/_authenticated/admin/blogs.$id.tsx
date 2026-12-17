@@ -63,6 +63,57 @@ function slugify(text: string) {
     .replace(/^-|-$/g, "");
 }
 
+function extractHref(href: string): string {
+  try {
+    if (href.startsWith("https://www.google.com/url?")) {
+      return new URL(href).searchParams.get("q") ?? href;
+    }
+  } catch {}
+  return href;
+}
+
+function htmlToPlainWithLinks(html: string): string {
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(html, "text/html");
+
+  function nodeToText(node: Node): string {
+    if (node.nodeType === Node.TEXT_NODE) return node.textContent ?? "";
+    const el = node as Element;
+    if (el.tagName === "A") {
+      const href = extractHref((el as HTMLAnchorElement).getAttribute("href") ?? "");
+      const text = (node.textContent ?? "").trim();
+      if (href && text && !href.startsWith("mailto:")) return `[${text}](${href})`;
+      return node.textContent ?? "";
+    }
+    if (el.tagName === "BR") return "\n";
+    if (el.tagName === "LI") return "- " + Array.from(node.childNodes).map(nodeToText).join("") + "\n";
+    if (["P", "DIV", "H1", "H2", "H3", "H4"].includes(el.tagName)) {
+      return Array.from(node.childNodes).map(nodeToText).join("") + "\n";
+    }
+    return Array.from(node.childNodes).map(nodeToText).join("");
+  }
+
+  return nodeToText(doc.body).replace(/\n{3,}/g, "\n\n").trim();
+}
+
+function makePasteHandler(
+  index: number,
+  field: string,
+  updateBlock: (index: number, patch: Record<string, string>) => void
+) {
+  return (e: React.ClipboardEvent<HTMLTextAreaElement>) => {
+    const html = e.clipboardData.getData("text/html");
+    if (!html) return;
+    e.preventDefault();
+    const textarea = e.currentTarget;
+    const start = textarea.selectionStart;
+    const end = textarea.selectionEnd;
+    const current = textarea.value;
+    const pasted = htmlToPlainWithLinks(html);
+    updateBlock(index, { [field]: current.slice(0, start) + pasted + current.slice(end) });
+  };
+}
+
 function BlogEditPage() {
   const { id } = Route.useParams();
   const isNew = id === "new" || id === "create";
@@ -318,11 +369,12 @@ function BlogEditPage() {
                     <textarea
                       value={block.paragraph}
                       onChange={(e) => updateBlock(i, { paragraph: e.target.value })}
+                      onPaste={makePasteHandler(i, "paragraph", updateBlock)}
                       rows={4}
                       placeholder={"Section paragraph…\n\nFor a list:\n- Item one\n- Item two"}
                       className="w-full rounded-sm border border-white/15 bg-black/40 px-3 py-2 text-sm text-cream placeholder:text-cream/30 focus:outline-none focus:border-gold/40 resize-y"
                     />
-                    <p className="text-[10px] text-cream/30">Subheading: start a line with <code className="bg-white/10 px-1">## </code> · Bullet point: start a line with <code className="bg-white/10 px-1">- </code></p>
+                    <p className="text-[10px] text-cream/30">Subheading: <code className="bg-white/10 px-1">## </code> · Bullet: <code className="bg-white/10 px-1">- </code> · Link: <code className="bg-white/10 px-1">[text](url)</code> · Paste from Google Docs — links auto-captured</p>
                   </div>
                 ) : (
                   <div className="space-y-3">
@@ -335,6 +387,7 @@ function BlogEditPage() {
                     <textarea
                       value={block.answer}
                       onChange={(e) => updateBlock(i, { answer: e.target.value })}
+                      onPaste={makePasteHandler(i, "answer", updateBlock)}
                       rows={3}
                       placeholder="Answer…"
                       className="w-full rounded-sm border border-white/15 bg-black/40 px-3 py-2 text-sm text-cream placeholder:text-cream/30 focus:outline-none focus:border-gold/40 resize-y"

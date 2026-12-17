@@ -47,14 +47,14 @@ export const LOCATIONS = [
 
 export type Service = {
   name: string;
-  price: string;
+  price?: string;
   duration?: string;
   description?: string;
   popular?: boolean;
 };
 
 export const HAIRCUT_SERVICES: Service[] = [
-  { name: "First Haircut $20", price: "$20", duration: "30 min", popular: true },
+  { name: "First Haircut", popular: true },
   { name: "Regular Haircut", price: "$42", duration: "30 min", description: "Classic scissor and clipper cut, tailored to your look and finished clean.", popular: true },
   { name: "Skin Fade", price: "$42", duration: "30 min", description: "A blade-close fade blended seamlessly into a custom top length.", popular: true },
   { name: "Scissor / Layer Cut", price: "$45", duration: "30 min", description: "All-scissor cut with soft layers for texture, movement and length control." },

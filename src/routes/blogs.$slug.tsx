@@ -175,6 +175,33 @@ function StaticArticle({ article }: { article: NonNullable<ReturnType<typeof get
   );
 }
 
+function InlineContent({ text }: { text: string }) {
+  const parts: Array<{ kind: "text" | "link"; value: string; href?: string }> = [];
+  const linkRegex = /\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g;
+  let lastIndex = 0;
+  let match;
+  while ((match = linkRegex.exec(text)) !== null) {
+    if (match.index > lastIndex) parts.push({ kind: "text", value: text.slice(lastIndex, match.index) });
+    parts.push({ kind: "link", value: match[1], href: match[2] });
+    lastIndex = match.index + match[0].length;
+  }
+  if (lastIndex < text.length) parts.push({ kind: "text", value: text.slice(lastIndex) });
+  if (parts.length === 0) return <>{text}</>;
+  return (
+    <>
+      {parts.map((p, i) =>
+        p.kind === "link" ? (
+          <a key={i} href={p.href} target="_blank" rel="noopener noreferrer" className="text-gold underline underline-offset-2 hover:text-gold/70 transition">
+            {p.value}
+          </a>
+        ) : (
+          <span key={i}>{p.value}</span>
+        )
+      )}
+    </>
+  );
+}
+
 function ParagraphContent({ text }: { text: string }) {
   type Chunk = { kind: "text"; value: string } | { kind: "subheading"; value: string } | { kind: "list"; items: string[] };
   const chunks: Chunk[] = [];
@@ -204,12 +231,12 @@ function ParagraphContent({ text }: { text: string }) {
             {chunk.items.map((item, j) => (
               <li key={j} className="flex gap-3 text-muted-foreground">
                 <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-gold" />
-                <span>{item}</span>
+                <span><InlineContent text={item} /></span>
               </li>
             ))}
           </ul>
         ) : (
-          <p key={i} className="leading-relaxed text-muted-foreground">{chunk.value}</p>
+          <p key={i} className="leading-relaxed text-muted-foreground"><InlineContent text={chunk.value} /></p>
         )
       )}
     </div>
@@ -231,7 +258,7 @@ function NewBlocks({ blocks }: { blocks: NewBlock[] }) {
         return (
           <div key={i} className="border-l-2 border-gold pl-6">
             <h3 className="font-semibold text-foreground">{block.question}</h3>
-            <p className="mt-2 leading-relaxed text-muted-foreground">{block.answer}</p>
+            <p className="mt-2 leading-relaxed text-muted-foreground"><InlineContent text={block.answer} /></p>
           </div>
         );
       })}

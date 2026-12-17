@@ -45,7 +45,7 @@ export function ServicesShowcase({ variant = "grouped" }: { variant?: Variant })
                 <p className="mt-2 max-w-2xl text-sm text-cream/60">{s.description}</p>
               )}
             </div>
-            <div className="font-numeric text-3xl font-semibold gold-text">{s.price}</div>
+            {s.price && <div className="font-numeric text-3xl font-semibold gold-text">{s.price}</div>}
           </li>
         ))}
       </ul>
@@ -120,7 +120,7 @@ function ServiceGroup({
               )}
             </div>
             <div className="text-right">
-              <div className="font-numeric text-xl font-semibold gold-text">{s.price}</div>
+              {s.price && <div className="font-numeric text-xl font-semibold gold-text">{s.price}</div>}
               {s.duration && <div className="text-[10px] uppercase tracking-widest text-cream/40">{s.duration}</div>}
               <Link
                 to="/book"
@@ -150,7 +150,7 @@ function ServiceCard({
     <article className={"card-lux flex h-full flex-col p-6 " + className}>
       <div className="flex items-start justify-between gap-3">
         <h3 className="font-display text-lg leading-tight text-cream">{service.name}</h3>
-        <span className="font-numeric text-2xl font-semibold gold-text">{service.price}</span>
+        {service.price && <span className="font-numeric text-2xl font-semibold gold-text">{service.price}</span>}
       </div>
       {service.duration && (
         <div className="mt-2 text-[10px] uppercase tracking-[0.24em] text-gold/80">
