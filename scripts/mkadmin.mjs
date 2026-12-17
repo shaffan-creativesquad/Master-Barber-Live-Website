@@ -1,8 +1,9 @@
 import { createClient } from '@supabase/supabase-js';
 const url = process.env.SUPABASE_URL, key = process.env.SUPABASE_SERVICE_ROLE_KEY;
 const admin = createClient(url, key, { auth: { persistSession: false } });
-const email = 'managers@rallypointmarketing.com';
-const password = 'RPmarketing1234!';
+const email = process.env.ADMIN_EMAIL;
+const password = process.env.ADMIN_PASSWORD;
+if (!email || !password) throw new Error('ADMIN_EMAIL and ADMIN_PASSWORD must be set in .env');
 
 // Find or create
 const { data: list, error: listErr } = await admin.auth.admin.listUsers({ page: 1, perPage: 200 });

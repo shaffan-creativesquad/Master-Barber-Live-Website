@@ -42,10 +42,12 @@ function AuthPage() {
     })();
   }, [navigate, redirect]);
 
-  async function homeFor(): Promise<"/admin" | "/validator"> {
+  async function homeFor(): Promise<"/admin" | "/admin/blogs" | "/validator"> {
     try {
       const r = await getIsAdmin();
-      return r.isAdmin ? "/admin" : "/validator";
+      if (r.isAdmin) return "/admin";
+      if (r.isBlogger) return "/admin/blogs";
+      return "/validator";
     } catch {
       return "/admin";
     }

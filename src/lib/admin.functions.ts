@@ -34,7 +34,34 @@ export const getIsAdmin = createServerFn({ method: "GET" })
     const { data } = await supabaseAdmin
       .from("user_roles").select("role").eq("user_id", context.userId);
     const roles = (data ?? []).map((r) => r.role as string);
-    return { isAdmin: roles.includes("admin"), isStaff: roles.includes("staff"), roles };
+    return {
+      isAdmin: roles.includes("admin"),
+      isStaff: roles.includes("staff"),
+      isBlogger: roles.includes("blogger"),
+      roles,
+    };
+  });
+
+export const createBloggerAccount = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .validator(z.object({ email: z.string().email(), password: z.string().min(8) }))
+  .handler(async ({ context, data }) => {
+    await requireAdmin(context.userId);
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data: list } = await supabaseAdmin.auth.admin.listUsers({ page: 1, perPage: 1000 });
+    let user = list?.users.find((u) => u.email === data.email);
+    if (!user) {
+      const { data: created, error } = await supabaseAdmin.auth.admin.createUser({
+        email: data.email, password: data.password, email_confirm: true,
+      });
+      if (error) throw error;
+      user = created.user;
+    }
+    const { error: rErr } = await supabaseAdmin
+      .from("user_roles")
+      .upsert({ user_id: user.id, role: "blogger" }, { onConflict: "user_id,role" });
+    if (rErr) throw rErr;
+    return { ok: true, email: data.email };
   });
 
 async function requireAdmin(userId: string) {

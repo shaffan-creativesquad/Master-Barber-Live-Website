@@ -1,9 +1,9 @@
-import { createFileRoute, Outlet, Link, useNavigate, redirect } from "@tanstack/react-router";
+import { createFileRoute, Outlet, Link, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { getIsAdmin, bootstrapFirstAdmin } from "@/lib/admin.functions";
-import { LayoutDashboard, Calendar, Scissors, Users, Settings, LogOut, Loader2 } from "lucide-react";
+import { LayoutDashboard, Calendar, Scissors, Users, Settings, LogOut, Loader2, BookOpen } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({
@@ -20,7 +20,7 @@ function AdminLayout() {
   const navigate = useNavigate();
   const isAdminFn = useServerFn(getIsAdmin);
   const bootstrapFn = useServerFn(bootstrapFirstAdmin);
-  const [state, setState] = useState<"loading" | "ok" | "denied">("loading");
+  const [state, setState] = useState<"loading" | "admin" | "blogger" | "denied">("loading");
   const [email, setEmail] = useState<string>("");
   const [err, setErr] = useState<string | null>(null);
 
@@ -31,9 +31,14 @@ function AdminLayout() {
       try {
         const r = await isAdminFn();
         if (r.isAdmin) {
-          setState("ok");
+          setState("admin");
+        } else if (r.isBlogger) {
+          setState("blogger");
+          // redirect blogger away from admin-only pages
+          if (!window.location.pathname.startsWith("/admin/blogs")) {
+            navigate({ to: "/admin/blogs", replace: true });
+          }
         } else if (r.isStaff) {
-          // Staff accounts belong at the membership validator, not booking admin.
           navigate({ to: "/validator", replace: true });
         } else {
           setState("denied");
@@ -48,12 +53,9 @@ function AdminLayout() {
     setErr(null);
     try {
       const res = await bootstrapFn();
-      if (!res.ok) {
-        setErr(res.message);
-        return;
-      }
+      if (!res.ok) { setErr(res.message); return; }
       const r = await isAdminFn();
-      setState(r.isAdmin ? "ok" : "denied");
+      setState(r.isAdmin ? "admin" : "denied");
     } catch (e) {
       setErr(e instanceof Error ? e.message : String(e));
     }
@@ -72,9 +74,9 @@ function AdminLayout() {
     return (
       <div className="grid min-h-screen place-items-center bg-ink px-4 text-cream">
         <div className="max-w-md rounded-sm border border-white/10 bg-white/[0.02] p-10 text-center">
-          <div className="eyebrow">Admin required</div>
+          <div className="eyebrow">Access required</div>
           <h1 className="mt-3 font-display text-2xl">This area is admin-only</h1>
-          <p className="mt-3 text-sm text-cream/60">Signed in as {email}. Your account does not have admin access.</p>
+          <p className="mt-3 text-sm text-cream/60">Signed in as {email}. Your account does not have access.</p>
           <div className="mt-6 flex flex-col gap-3">
             <button onClick={claimAdmin} className="btn-gold">Claim admin (first user only)</button>
             {err && <div className="rounded-sm border border-red-500/40 bg-red-500/10 p-3 text-xs text-red-200">{err}</div>}
@@ -85,18 +87,29 @@ function AdminLayout() {
     );
   }
 
+  const isBlogger = state === "blogger";
+
   return (
     <div className="min-h-screen bg-ink text-cream">
       <aside className="fixed inset-y-0 left-0 hidden w-60 border-r border-white/10 bg-black/40 p-6 md:block">
         <Link to="/" className="font-display text-xl text-gold">Master Barber</Link>
-        <div className="mt-1 text-[10px] uppercase tracking-[0.32em] text-cream/40">Admin</div>
+        <div className="mt-1 text-[10px] uppercase tracking-[0.32em] text-cream/40">
+          {isBlogger ? "Blog Editor" : "Admin"}
+        </div>
         <nav className="mt-10 space-y-1 text-sm">
-          <NavLink to="/admin" icon={<LayoutDashboard className="h-4 w-4" />} label="Dashboard" exact />
-          <NavLink to="/admin/appointments" icon={<Calendar className="h-4 w-4" />} label="Appointments" />
-          <NavLink to="/admin/services" icon={<Scissors className="h-4 w-4" />} label="Services" />
-          <NavLink to="/admin/barbers" icon={<Users className="h-4 w-4" />} label="Barbers" />
-          <NavLink to="/validator/members" icon={<Users className="h-4 w-4" />} label="Members" />
-          <NavLink to="/admin/settings" icon={<Settings className="h-4 w-4" />} label="Settings" />
+          {!isBlogger && (
+            <>
+              <NavLink to="/admin" icon={<LayoutDashboard className="h-4 w-4" />} label="Dashboard" exact />
+              <NavLink to="/admin/appointments" icon={<Calendar className="h-4 w-4" />} label="Appointments" />
+              <NavLink to="/admin/services" icon={<Scissors className="h-4 w-4" />} label="Services" />
+              <NavLink to="/admin/barbers" icon={<Users className="h-4 w-4" />} label="Barbers" />
+              <NavLink to="/validator/members" icon={<Users className="h-4 w-4" />} label="Members" />
+            </>
+          )}
+          <NavLink to="/admin/blogs" icon={<BookOpen className="h-4 w-4" />} label="Blogs" />
+          {!isBlogger && (
+            <NavLink to="/admin/settings" icon={<Settings className="h-4 w-4" />} label="Settings" />
+          )}
         </nav>
         <div className="mt-10 border-t border-white/10 pt-6 text-xs text-cream/50">
           <div className="truncate">{email}</div>
@@ -106,7 +119,7 @@ function AdminLayout() {
         </div>
       </aside>
       <div className="md:ml-60">
-        <MobileNav email={email} onSignOut={signOut} />
+        <MobileNav isBlogger={isBlogger} email={email} onSignOut={signOut} />
         <main className="p-6 md:p-10">
           <Outlet />
         </main>
@@ -127,16 +140,23 @@ function NavLink({ to, icon, label, exact }: { to: string; icon: React.ReactNode
   );
 }
 
-function MobileNav({ email, onSignOut }: { email: string; onSignOut: () => void }) {
+function MobileNav({ isBlogger, email, onSignOut }: { isBlogger: boolean; email: string; onSignOut: () => void }) {
   return (
     <div className="flex items-center justify-between border-b border-white/10 bg-black/40 px-4 py-3 md:hidden">
       <div className="flex gap-3 overflow-x-auto text-xs">
-        <Link to="/admin" className="text-cream/70 [&.active]:text-gold" activeOptions={{ exact: true }}>Dashboard</Link>
-        <Link to="/admin/appointments" className="text-cream/70 [&.active]:text-gold">Appts</Link>
-        <Link to="/admin/services" className="text-cream/70 [&.active]:text-gold">Services</Link>
-        <Link to="/admin/barbers" className="text-cream/70 [&.active]:text-gold">Barbers</Link>
-        <Link to="/validator/members" className="text-cream/70 [&.active]:text-gold">Members</Link>
-        <Link to="/admin/settings" className="text-cream/70 [&.active]:text-gold">Settings</Link>
+        {!isBlogger && (
+          <>
+            <Link to="/admin" className="text-cream/70 [&.active]:text-gold" activeOptions={{ exact: true }}>Dashboard</Link>
+            <Link to="/admin/appointments" className="text-cream/70 [&.active]:text-gold">Appts</Link>
+            <Link to="/admin/services" className="text-cream/70 [&.active]:text-gold">Services</Link>
+            <Link to="/admin/barbers" className="text-cream/70 [&.active]:text-gold">Barbers</Link>
+            <Link to="/validator/members" className="text-cream/70 [&.active]:text-gold">Members</Link>
+          </>
+        )}
+        <Link to="/admin/blogs" className="text-cream/70 [&.active]:text-gold">Blogs</Link>
+        {!isBlogger && (
+          <Link to="/admin/settings" className="text-cream/70 [&.active]:text-gold">Settings</Link>
+        )}
       </div>
       <button onClick={onSignOut} className="text-[10px] uppercase tracking-[0.24em] text-cream/60"><LogOut className="inline h-3 w-3" /></button>
     </div>

@@ -1,10 +1,11 @@
 import { blogSchema, breadcrumbSchema } from "@/lib/seo-schema";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect } from "@tanstack/react-router";
 import { CTAFooter } from "@/components/site/CTAFooter";
 import { ARTICLES } from "@/lib/blog-content";
 import { SITE_IMAGES } from "@/lib/site-images";
 
 export const Route = createFileRoute("/blog")({
+  loader: () => { throw redirect({ to: "/blogs" }); },
   head: () => ({
     meta: [
       { title: "Journal | Notes from the Chair | Master Barber NYC" },

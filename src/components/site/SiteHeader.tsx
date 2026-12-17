@@ -15,6 +15,7 @@ const LEFT_NAV: NavItem[] = [
 const RIGHT_NAV: NavItem[] = [
   { href: "/about", label: "About" },
   { href: "/gallery", label: "Gallery" },
+  { href: "/blogs", label: "Blogs" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -26,7 +27,7 @@ const ALL_NAV: NavItem[] = [
   { href: "/about", label: "About" },
   { href: "/service-area", label: "Service Area" },
   { href: "/gallery", label: "Gallery" },
-  { href: "/blog", label: "Journal" },
+  { href: "/blogs", label: "Blogs" },
   { href: "/contact", label: "Contact" },
 ];
 

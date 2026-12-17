@@ -15,6 +15,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AccountRouteImport } from './routes/account'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BlogRouteImport } from './routes/blog'
+import { Route as BlogsRouteImport } from './routes/blogs'
 import { Route as BookRouteImport } from './routes/book'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
@@ -32,17 +33,23 @@ import { Route as ThankYouRouteImport } from './routes/thank-you'
 import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authenticated/admin/route'
 import { Route as AuthenticatedValidatorRouteImport } from './routes/_authenticated/validator'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
+import { Route as BlogsIndexRouteImport } from './routes/blogs.index'
+import { Route as BlogsSlugRouteImport } from './routes/blogs.$slug'
 import { Route as BookIndexRouteImport } from './routes/book.index'
 import { Route as ThankYouIndexRouteImport } from './routes/thank-you.index'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
 import { Route as AuthenticatedAdminAppointmentsRouteImport } from './routes/_authenticated/admin/appointments'
 import { Route as AuthenticatedAdminBarbersRouteImport } from './routes/_authenticated/admin/barbers'
+import { Route as AuthenticatedAdminBlogsRouteImport } from './routes/_authenticated/admin/blogs'
 import { Route as AuthenticatedAdminServicesRouteImport } from './routes/_authenticated/admin/services'
 import { Route as AuthenticatedAdminSettingsRouteImport } from './routes/_authenticated/admin/settings'
 import { Route as AuthenticatedValidatorIndexRouteImport } from './routes/_authenticated/validator.index'
 import { Route as AuthenticatedValidatorMembersRouteImport } from './routes/_authenticated/validator.members'
 import { Route as ApiPublicSquareWebhookRouteImport } from './routes/api/public/square-webhook'
 import { Route as ApiPublicStripeWebhookRouteImport } from './routes/api/public/stripe-webhook'
+import { Route as AuthenticatedAdminBlogsIndexRouteImport } from './routes/_authenticated/admin/blogs.index'
+import { Route as AuthenticatedAdminBlogsIdRouteImport } from './routes/_authenticated/admin/blogs.$id'
+import { Route as AuthenticatedAdminBlogsNewRouteImport } from './routes/_authenticated/admin/blogs.new'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 import { Route as ThankYouBookSuccessIdRouteImport } from './routes/thank-you.book.success.$id'
 import { Route as ThankYouMembersSuccessIdRouteImport } from './routes/thank-you.members.success.$id'
@@ -74,6 +81,11 @@ const AuthRoute = AuthRouteImport.update({
 const BlogRoute = BlogRouteImport.update({
   id: '/blog',
   path: '/blog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogsRoute = BlogsRouteImport.update({
+  id: '/blogs',
+  path: '/blogs',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BookRoute = BookRouteImport.update({
@@ -161,6 +173,16 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => BlogRoute,
 } as any)
+const BlogsIndexRoute = BlogsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => BlogsRoute,
+} as any)
+const BlogsSlugRoute = BlogsSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => BlogsRoute,
+} as any)
 const BookIndexRoute = BookIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -188,6 +210,11 @@ const AuthenticatedAdminBarbersRoute =
     path: '/barbers',
     getParentRoute: () => AuthenticatedAdminRouteRoute,
   } as any)
+const AuthenticatedAdminBlogsRoute = AuthenticatedAdminBlogsRouteImport.update({
+  id: '/blogs',
+  path: '/blogs',
+  getParentRoute: () => AuthenticatedAdminRouteRoute,
+} as any)
 const AuthenticatedAdminServicesRoute =
   AuthenticatedAdminServicesRouteImport.update({
     id: '/services',
@@ -222,6 +249,24 @@ const ApiPublicStripeWebhookRoute = ApiPublicStripeWebhookRouteImport.update({
   path: '/api/public/stripe-webhook',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminBlogsIndexRoute =
+  AuthenticatedAdminBlogsIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedAdminBlogsRoute,
+  } as any)
+const AuthenticatedAdminBlogsIdRoute =
+  AuthenticatedAdminBlogsIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => AuthenticatedAdminBlogsRoute,
+  } as any)
+const AuthenticatedAdminBlogsNewRoute =
+  AuthenticatedAdminBlogsNewRouteImport.update({
+    id: '/new',
+    path: '/new',
+    getParentRoute: () => AuthenticatedAdminBlogsRoute,
+  } as any)
 const LovableEmailTransactionalPreviewRoute =
   LovableEmailTransactionalPreviewRouteImport.update({
     id: '/lovable/email/transactional/preview',
@@ -246,6 +291,7 @@ export interface FileRoutesByFullPath {
   '/account': typeof AccountRoute
   '/auth': typeof AuthRoute
   '/blog': typeof BlogRouteWithChildren
+  '/blogs': typeof BlogsRouteWithChildren
   '/book': typeof BookRouteWithChildren
   '/contact': typeof ContactRoute
   '/disclaimer': typeof DisclaimerRoute
@@ -263,10 +309,13 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/validator': typeof AuthenticatedValidatorRouteWithChildren
   '/blog/$slug': typeof BlogSlugRoute
+  '/blogs/$slug': typeof BlogsSlugRoute
+  '/blogs/': typeof BlogsIndexRoute
   '/book/': typeof BookIndexRoute
   '/thank-you/': typeof ThankYouIndexRoute
   '/admin/appointments': typeof AuthenticatedAdminAppointmentsRoute
   '/admin/barbers': typeof AuthenticatedAdminBarbersRoute
+  '/admin/blogs': typeof AuthenticatedAdminBlogsRouteWithChildren
   '/admin/services': typeof AuthenticatedAdminServicesRoute
   '/admin/settings': typeof AuthenticatedAdminSettingsRoute
   '/validator/members': typeof AuthenticatedValidatorMembersRoute
@@ -274,9 +323,12 @@ export interface FileRoutesByFullPath {
   '/api/public/stripe-webhook': typeof ApiPublicStripeWebhookRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/validator/': typeof AuthenticatedValidatorIndexRoute
+  '/admin/blogs/$id': typeof AuthenticatedAdminBlogsIdRoute
+  '/admin/blogs/new': typeof AuthenticatedAdminBlogsNewRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
   '/thank-you/book/success/$id': typeof ThankYouBookSuccessIdRoute
   '/thank-you/members/success/$id': typeof ThankYouMembersSuccessIdRoute
+  '/admin/blogs/': typeof AuthenticatedAdminBlogsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -297,6 +349,8 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/blogs/$slug': typeof BlogsSlugRoute
+  '/blogs': typeof BlogsIndexRoute
   '/book': typeof BookIndexRoute
   '/thank-you': typeof ThankYouIndexRoute
   '/admin/appointments': typeof AuthenticatedAdminAppointmentsRoute
@@ -308,9 +362,12 @@ export interface FileRoutesByTo {
   '/api/public/stripe-webhook': typeof ApiPublicStripeWebhookRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/validator': typeof AuthenticatedValidatorIndexRoute
+  '/admin/blogs/$id': typeof AuthenticatedAdminBlogsIdRoute
+  '/admin/blogs/new': typeof AuthenticatedAdminBlogsNewRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
   '/thank-you/book/success/$id': typeof ThankYouBookSuccessIdRoute
   '/thank-you/members/success/$id': typeof ThankYouMembersSuccessIdRoute
+  '/admin/blogs': typeof AuthenticatedAdminBlogsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -320,6 +377,7 @@ export interface FileRoutesById {
   '/account': typeof AccountRoute
   '/auth': typeof AuthRoute
   '/blog': typeof BlogRouteWithChildren
+  '/blogs': typeof BlogsRouteWithChildren
   '/book': typeof BookRouteWithChildren
   '/contact': typeof ContactRoute
   '/disclaimer': typeof DisclaimerRoute
@@ -337,10 +395,13 @@ export interface FileRoutesById {
   '/_authenticated/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/_authenticated/validator': typeof AuthenticatedValidatorRouteWithChildren
   '/blog/$slug': typeof BlogSlugRoute
+  '/blogs/$slug': typeof BlogsSlugRoute
+  '/blogs/': typeof BlogsIndexRoute
   '/book/': typeof BookIndexRoute
   '/thank-you/': typeof ThankYouIndexRoute
   '/_authenticated/admin/appointments': typeof AuthenticatedAdminAppointmentsRoute
   '/_authenticated/admin/barbers': typeof AuthenticatedAdminBarbersRoute
+  '/_authenticated/admin/blogs': typeof AuthenticatedAdminBlogsRouteWithChildren
   '/_authenticated/admin/services': typeof AuthenticatedAdminServicesRoute
   '/_authenticated/admin/settings': typeof AuthenticatedAdminSettingsRoute
   '/_authenticated/validator/members': typeof AuthenticatedValidatorMembersRoute
@@ -348,9 +409,12 @@ export interface FileRoutesById {
   '/api/public/stripe-webhook': typeof ApiPublicStripeWebhookRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/validator/': typeof AuthenticatedValidatorIndexRoute
+  '/_authenticated/admin/blogs/$id': typeof AuthenticatedAdminBlogsIdRoute
+  '/_authenticated/admin/blogs/new': typeof AuthenticatedAdminBlogsNewRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
   '/thank-you/book/success/$id': typeof ThankYouBookSuccessIdRoute
   '/thank-you/members/success/$id': typeof ThankYouMembersSuccessIdRoute
+  '/_authenticated/admin/blogs/': typeof AuthenticatedAdminBlogsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -360,6 +424,7 @@ export interface FileRouteTypes {
     | '/account'
     | '/auth'
     | '/blog'
+    | '/blogs'
     | '/book'
     | '/contact'
     | '/disclaimer'
@@ -377,10 +442,13 @@ export interface FileRouteTypes {
     | '/admin'
     | '/validator'
     | '/blog/$slug'
+    | '/blogs/$slug'
+    | '/blogs/'
     | '/book/'
     | '/thank-you/'
     | '/admin/appointments'
     | '/admin/barbers'
+    | '/admin/blogs'
     | '/admin/services'
     | '/admin/settings'
     | '/validator/members'
@@ -388,9 +456,12 @@ export interface FileRouteTypes {
     | '/api/public/stripe-webhook'
     | '/admin/'
     | '/validator/'
+    | '/admin/blogs/$id'
+    | '/admin/blogs/new'
     | '/lovable/email/transactional/preview'
     | '/thank-you/book/success/$id'
     | '/thank-you/members/success/$id'
+    | '/admin/blogs/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -411,6 +482,8 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/terms'
     | '/blog/$slug'
+    | '/blogs/$slug'
+    | '/blogs'
     | '/book'
     | '/thank-you'
     | '/admin/appointments'
@@ -422,9 +495,12 @@ export interface FileRouteTypes {
     | '/api/public/stripe-webhook'
     | '/admin'
     | '/validator'
+    | '/admin/blogs/$id'
+    | '/admin/blogs/new'
     | '/lovable/email/transactional/preview'
     | '/thank-you/book/success/$id'
     | '/thank-you/members/success/$id'
+    | '/admin/blogs'
   id:
     | '__root__'
     | '/'
@@ -433,6 +509,7 @@ export interface FileRouteTypes {
     | '/account'
     | '/auth'
     | '/blog'
+    | '/blogs'
     | '/book'
     | '/contact'
     | '/disclaimer'
@@ -450,10 +527,13 @@ export interface FileRouteTypes {
     | '/_authenticated/admin'
     | '/_authenticated/validator'
     | '/blog/$slug'
+    | '/blogs/$slug'
+    | '/blogs/'
     | '/book/'
     | '/thank-you/'
     | '/_authenticated/admin/appointments'
     | '/_authenticated/admin/barbers'
+    | '/_authenticated/admin/blogs'
     | '/_authenticated/admin/services'
     | '/_authenticated/admin/settings'
     | '/_authenticated/validator/members'
@@ -461,9 +541,12 @@ export interface FileRouteTypes {
     | '/api/public/stripe-webhook'
     | '/_authenticated/admin/'
     | '/_authenticated/validator/'
+    | '/_authenticated/admin/blogs/$id'
+    | '/_authenticated/admin/blogs/new'
     | '/lovable/email/transactional/preview'
     | '/thank-you/book/success/$id'
     | '/thank-you/members/success/$id'
+    | '/_authenticated/admin/blogs/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -473,6 +556,7 @@ export interface RootRouteChildren {
   AccountRoute: typeof AccountRoute
   AuthRoute: typeof AuthRoute
   BlogRoute: typeof BlogRouteWithChildren
+  BlogsRoute: typeof BlogsRouteWithChildren
   BookRoute: typeof BookRouteWithChildren
   ContactRoute: typeof ContactRoute
   DisclaimerRoute: typeof DisclaimerRoute
@@ -534,6 +618,13 @@ declare module '@tanstack/react-router' {
       path: '/blog'
       fullPath: '/blog'
       preLoaderRoute: typeof BlogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blogs': {
+      id: '/blogs'
+      path: '/blogs'
+      fullPath: '/blogs'
+      preLoaderRoute: typeof BlogsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/book': {
@@ -655,6 +746,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof BlogRoute
     }
+    '/blogs/': {
+      id: '/blogs/'
+      path: '/'
+      fullPath: '/blogs/'
+      preLoaderRoute: typeof BlogsIndexRouteImport
+      parentRoute: typeof BlogsRoute
+    }
+    '/blogs/$slug': {
+      id: '/blogs/$slug'
+      path: '/$slug'
+      fullPath: '/blogs/$slug'
+      preLoaderRoute: typeof BlogsSlugRouteImport
+      parentRoute: typeof BlogsRoute
+    }
     '/book/': {
       id: '/book/'
       path: '/'
@@ -688,6 +793,13 @@ declare module '@tanstack/react-router' {
       path: '/barbers'
       fullPath: '/admin/barbers'
       preLoaderRoute: typeof AuthenticatedAdminBarbersRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/blogs': {
+      id: '/_authenticated/admin/blogs'
+      path: '/blogs'
+      fullPath: '/admin/blogs'
+      preLoaderRoute: typeof AuthenticatedAdminBlogsRouteImport
       parentRoute: typeof AuthenticatedAdminRouteRoute
     }
     '/_authenticated/admin/services': {
@@ -732,6 +844,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicStripeWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin/blogs/': {
+      id: '/_authenticated/admin/blogs/'
+      path: '/'
+      fullPath: '/admin/blogs/'
+      preLoaderRoute: typeof AuthenticatedAdminBlogsIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminBlogsRoute
+    }
+    '/_authenticated/admin/blogs/$id': {
+      id: '/_authenticated/admin/blogs/$id'
+      path: '/$id'
+      fullPath: '/admin/blogs/$id'
+      preLoaderRoute: typeof AuthenticatedAdminBlogsIdRouteImport
+      parentRoute: typeof AuthenticatedAdminBlogsRoute
+    }
+    '/_authenticated/admin/blogs/new': {
+      id: '/_authenticated/admin/blogs/new'
+      path: '/new'
+      fullPath: '/admin/blogs/new'
+      preLoaderRoute: typeof AuthenticatedAdminBlogsNewRouteImport
+      parentRoute: typeof AuthenticatedAdminBlogsRoute
+    }
     '/lovable/email/transactional/preview': {
       id: '/lovable/email/transactional/preview'
       path: '/lovable/email/transactional/preview'
@@ -756,9 +889,28 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AuthenticatedAdminBlogsRouteChildren {
+  AuthenticatedAdminBlogsIdRoute: typeof AuthenticatedAdminBlogsIdRoute
+  AuthenticatedAdminBlogsNewRoute: typeof AuthenticatedAdminBlogsNewRoute
+  AuthenticatedAdminBlogsIndexRoute: typeof AuthenticatedAdminBlogsIndexRoute
+}
+
+const AuthenticatedAdminBlogsRouteChildren: AuthenticatedAdminBlogsRouteChildren =
+  {
+    AuthenticatedAdminBlogsIdRoute: AuthenticatedAdminBlogsIdRoute,
+    AuthenticatedAdminBlogsNewRoute: AuthenticatedAdminBlogsNewRoute,
+    AuthenticatedAdminBlogsIndexRoute: AuthenticatedAdminBlogsIndexRoute,
+  }
+
+const AuthenticatedAdminBlogsRouteWithChildren =
+  AuthenticatedAdminBlogsRoute._addFileChildren(
+    AuthenticatedAdminBlogsRouteChildren,
+  )
+
 interface AuthenticatedAdminRouteRouteChildren {
   AuthenticatedAdminAppointmentsRoute: typeof AuthenticatedAdminAppointmentsRoute
   AuthenticatedAdminBarbersRoute: typeof AuthenticatedAdminBarbersRoute
+  AuthenticatedAdminBlogsRoute: typeof AuthenticatedAdminBlogsRouteWithChildren
   AuthenticatedAdminServicesRoute: typeof AuthenticatedAdminServicesRoute
   AuthenticatedAdminSettingsRoute: typeof AuthenticatedAdminSettingsRoute
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
@@ -768,6 +920,7 @@ const AuthenticatedAdminRouteRouteChildren: AuthenticatedAdminRouteRouteChildren
   {
     AuthenticatedAdminAppointmentsRoute: AuthenticatedAdminAppointmentsRoute,
     AuthenticatedAdminBarbersRoute: AuthenticatedAdminBarbersRoute,
+    AuthenticatedAdminBlogsRoute: AuthenticatedAdminBlogsRouteWithChildren,
     AuthenticatedAdminServicesRoute: AuthenticatedAdminServicesRoute,
     AuthenticatedAdminSettingsRoute: AuthenticatedAdminSettingsRoute,
     AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
@@ -817,6 +970,18 @@ const BlogRouteChildren: BlogRouteChildren = {
 
 const BlogRouteWithChildren = BlogRoute._addFileChildren(BlogRouteChildren)
 
+interface BlogsRouteChildren {
+  BlogsSlugRoute: typeof BlogsSlugRoute
+  BlogsIndexRoute: typeof BlogsIndexRoute
+}
+
+const BlogsRouteChildren: BlogsRouteChildren = {
+  BlogsSlugRoute: BlogsSlugRoute,
+  BlogsIndexRoute: BlogsIndexRoute,
+}
+
+const BlogsRouteWithChildren = BlogsRoute._addFileChildren(BlogsRouteChildren)
+
 interface BookRouteChildren {
   BookIndexRoute: typeof BookIndexRoute
 }
@@ -850,6 +1015,7 @@ const rootRouteChildren: RootRouteChildren = {
   AccountRoute: AccountRoute,
   AuthRoute: AuthRoute,
   BlogRoute: BlogRouteWithChildren,
+  BlogsRoute: BlogsRouteWithChildren,
   BookRoute: BookRouteWithChildren,
   ContactRoute: ContactRoute,
   DisclaimerRoute: DisclaimerRoute,

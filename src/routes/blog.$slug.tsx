@@ -1,4 +1,4 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { CTAFooter } from "@/components/site/CTAFooter";
 import { ARTICLES, getArticle } from "@/lib/blog-content";
 import { SITE_IMAGES } from "@/lib/site-images";
@@ -10,9 +10,7 @@ const OG_IMAGE =
 
 export const Route = createFileRoute("/blog/$slug")({
   loader: ({ params }) => {
-    const article = getArticle(params.slug);
-    if (!article) throw notFound();
-    return { article };
+    throw redirect({ to: "/blogs/$slug", params: { slug: params.slug } });
   },
   head: ({ loaderData, params }) => {
     if (!loaderData) {
