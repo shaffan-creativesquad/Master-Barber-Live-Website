@@ -249,7 +249,9 @@ function BlogEditPage() {
           },
         },
       });
-      if (isNew) {
+      if (status === "published") {
+        window.location.href = "/admin/blogs?published=1";
+      } else if (isNew) {
         window.location.href = `/admin/blogs/${result.id}`;
       } else {
         if (status) setForm((f) => ({ ...f, status: status }));

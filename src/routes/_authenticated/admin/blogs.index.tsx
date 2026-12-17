@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
 import { getAdminBlogPosts, deleteBlogPost, type DbPost } from "@/lib/blog.functions";
-import { Loader2, Plus, Pencil, Trash2, Eye, EyeOff } from "lucide-react";
+import { Loader2, Plus, Pencil, Trash2, Eye, EyeOff, CheckCircle2 } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/admin/blogs/")({
   head: () => ({
@@ -20,6 +20,7 @@ function BlogsAdminPage() {
   const [posts, setPosts] = useState<DbPost[]>([]);
   const [busy, setBusy] = useState(true);
   const [err, setErr] = useState<string | null>(null);
+  const [showPublished, setShowPublished] = useState(false);
 
   async function load() {
     setBusy(true);
@@ -31,7 +32,16 @@ function BlogsAdminPage() {
     setBusy(false);
   }
 
-  useEffect(() => { load(); /* eslint-disable-next-line */ }, []);
+  useEffect(() => {
+    load();
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("published") === "1") {
+      setShowPublished(true);
+      history.replaceState(null, "", window.location.pathname);
+      setTimeout(() => setShowPublished(false), 5000);
+    }
+    /* eslint-disable-next-line */
+  }, []);
 
   async function handleDelete(id: string, title: string) {
     if (!confirm(`Delete "${title}"? This cannot be undone.`)) return;
@@ -45,6 +55,25 @@ function BlogsAdminPage() {
 
   return (
     <div>
+      {/* Published success popup */}
+      {showPublished && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm" onClick={() => setShowPublished(false)}>
+          <div className="relative mx-4 w-full max-w-sm rounded-sm border border-emerald-500/30 bg-ink p-8 text-center shadow-2xl" onClick={(e) => e.stopPropagation()}>
+            <div className="flex justify-center">
+              <CheckCircle2 className="h-12 w-12 text-emerald-400" />
+            </div>
+            <h2 className="mt-4 font-display text-2xl text-cream">Post Published!</h2>
+            <p className="mt-2 text-sm text-cream/60">Your blog post is now live on the site.</p>
+            <button
+              onClick={() => setShowPublished(false)}
+              className="btn-gold mt-6 w-full"
+            >
+              Done
+            </button>
+          </div>
+        </div>
+      )}
+
       <div className="flex items-center justify-between">
         <div>
           <div className="eyebrow">Content</div>
