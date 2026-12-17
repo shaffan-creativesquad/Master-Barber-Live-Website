@@ -9,16 +9,16 @@ import { BUSINESS, NEIGHBORHOODS } from "@/lib/site-data";
 export const Route = createFileRoute("/service-area")({
   head: () => ({
     meta: [
-      { title: "Brooklyn Service Area | Master Barber NYC" },
+      { title: "Barber in Park Slope, Fort Greene & Boerum Hill, Brooklyn" },
       {
         name: "description",
         content:
-          "Two Brooklyn shops, Park Slope on 7th Ave and Downtown on Bond St. Serving Park Slope, Boerum Hill, Fort Greene, Cobble Hill and neighbors across Brooklyn.",
+          "Two Brooklyn barbershops serving Park Slope, Downtown, Boerum Hill, Fort Greene, Cobble Hill, Prospect Heights, Clinton Hill and nearby neighborhoods.",
       },
-      { property: "og:title", content: "Service Area | Master Barber NYC" },
+      { property: "og:title", content: "Barber in Park Slope, Fort Greene & Boerum Hill, Brooklyn" },
       {
         property: "og:description",
-        content: "Brooklyn's high-end barbershop in Park Slope and Downtown. See the neighborhoods we serve.",
+        content: "Two Brooklyn barbershops serving Park Slope, Downtown, Boerum Hill, Fort Greene, Cobble Hill, Prospect Heights, Clinton Hill and nearby neighborhoods.",
       },
       { property: "og:url", content: "https://www.masterbarbernyc.com/service-area" },
       { property: "og:image", content: "https://www.masterbarbernyc.com/__l5e/assets-v1/fea6915e-fa05-47a9-bec3-aef514cf96bd/og-preview.webp" },

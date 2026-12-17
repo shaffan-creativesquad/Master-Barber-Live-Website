@@ -32,9 +32,9 @@ export const Route = createFileRoute("/blogs/")({
   },
   head: () => ({
     meta: [
-      { title: "Journal | Notes from the Chair | Master Barber NYC" },
-      { name: "description", content: "Grooming notes from Brooklyn's Master Barber NYC: how to grow out a haircut, beard care and product advice from our barbers." },
-      { property: "og:title", content: "Journal | Master Barber NYC" },
+      { title: "Men's Grooming Tips & Haircut Advice | Master Barber NYC" },
+      { name: "description", content: "Practical grooming advice from Brooklyn barbers: how to grow out a haircut, keep a beard sharp, pick products and choose the right barber." },
+      { property: "og:title", content: "Men's Grooming Tips & Haircut Advice | Master Barber NYC" },
       { property: "og:url", content: "https://www.masterbarbernyc.com/blogs" },
       { property: "og:image", content: "https://www.masterbarbernyc.com/__l5e/assets-v1/fea6915e-fa05-47a9-bec3-aef514cf96bd/og-preview.webp" },
     ],

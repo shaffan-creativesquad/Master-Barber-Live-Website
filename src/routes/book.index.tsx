@@ -20,10 +20,10 @@ export const Route = createFileRoute("/book/")({
   }),
   head: () => ({
     meta: [
-      { title: "Book an Appointment | Master Barber NYC" },
-      { name: "description", content: "Reserve a chair at Master Barber NYC. Choose your location, service, barber and time in under a minute." },
-      { property: "og:title", content: "Book an Appointment | Master Barber NYC" },
-      { property: "og:description", content: "Reserve a chair at Master Barber NYC." },
+      { title: "Book a Barber Appointment in Brooklyn | Master Barber NYC" },
+      { name: "description", content: "Book your haircut, beard trim or hot towel shave online in under a minute. Choose Park Slope or Downtown Brooklyn, your barber and a time." },
+      { property: "og:title", content: "Book a Barber Appointment in Brooklyn | Master Barber NYC" },
+      { property: "og:description", content: "Book your haircut, beard trim or hot towel shave online in under a minute. Choose Park Slope or Downtown Brooklyn, your barber and a time." },
       { property: "og:url", content: "https://www.masterbarbernyc.com/book" },
     ],
     links: [{ rel: "canonical", href: "https://www.masterbarbernyc.com/book" }],

@@ -10,14 +10,14 @@ import { SITE_IMAGES } from "@/lib/site-images";
 export const Route = createFileRoute("/gallery")({
   head: () => ({
     meta: [
-      { title: "Gallery | The Work | Master Barber NYC" },
+      { title: "Haircut & Fade Gallery | Master Barber NYC Brooklyn" },
       {
         name: "description",
         content:
-          "Recent haircuts, fades, beard sculpts and hot towel shaves at Master Barber NYC. A closer look at the craft coming out of both Brooklyn chairs.",
+          "See real fades, scissor cuts, beard sculpts and hot towel shaves from our Park Slope and Downtown Brooklyn shops. Find your next look.",
       },
-      { property: "og:title", content: "Gallery | Master Barber NYC" },
-      { property: "og:description", content: "Recent cuts and the room they were done in." },
+      { property: "og:title", content: "Haircut & Fade Gallery | Master Barber NYC Brooklyn" },
+      { property: "og:description", content: "See real fades, scissor cuts, beard sculpts and hot towel shaves from our Park Slope and Downtown Brooklyn shops. Find your next look." },
       { property: "og:url", content: "https://www.masterbarbernyc.com/gallery" },
       { property: "og:image", content: "https://www.masterbarbernyc.com/__l5e/assets-v1/fea6915e-fa05-47a9-bec3-aef514cf96bd/og-preview.webp" },
       { name: "twitter:image", content: "https://www.masterbarbernyc.com/__l5e/assets-v1/fea6915e-fa05-47a9-bec3-aef514cf96bd/og-preview.webp" },

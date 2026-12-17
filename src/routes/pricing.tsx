@@ -12,14 +12,14 @@ import { Scissors, Sparkles, ShieldCheck, Clock3, MapPin } from "lucide-react";
 export const Route = createFileRoute("/pricing")({
   head: () => ({
     meta: [
-      { title: "Brooklyn Barbershop Prices | Haircut & Shave Menu | Master Barber NYC" },
+      { title: "Barbershop Prices in Brooklyn | Master Barber NYC" },
       {
         name: "description",
         content:
-          `See Master Barber NYC's full Brooklyn barbershop prices. Haircut and shave menu for our Park Slope and Downtown Brooklyn locations, plus unlimited memberships from ${membershipFromPrice()}/month.`,
+          "Clear Brooklyn barber prices, no upsells: haircuts from $30, skin fade $42, cut + beard trim $60, hot towel shave $35. See the full menu.",
       },
-      { property: "og:title", content: "Brooklyn Barbershop Prices | Haircut & Shave Menu | Master Barber NYC" },
-      { property: "og:description", content: "Real prices, no upsells. Haircut and shave menu at our Park Slope and Downtown Brooklyn barbershops." },
+      { property: "og:title", content: "Barbershop Prices in Brooklyn | Master Barber NYC" },
+      { property: "og:description", content: "Clear Brooklyn barber prices, no upsells: haircuts from $30, skin fade $42, cut + beard trim $60, hot towel shave $35. See the full menu." },
       { property: "og:url", content: "https://www.masterbarbernyc.com/pricing" },
       { property: "og:image", content: "https://www.masterbarbernyc.com/__l5e/assets-v1/fea6915e-fa05-47a9-bec3-aef514cf96bd/og-preview.webp" },
       { name: "twitter:image", content: "https://www.masterbarbernyc.com/__l5e/assets-v1/fea6915e-fa05-47a9-bec3-aef514cf96bd/og-preview.webp" },

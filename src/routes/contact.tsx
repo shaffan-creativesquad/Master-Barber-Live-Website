@@ -8,14 +8,14 @@ import { Phone, Mail, MapPin, Clock, Navigation, CalendarCheck } from "lucide-re
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact & Book | Master Barber NYC" },
+      { title: "Contact Master Barber NYC | Park Slope & Downtown Brooklyn" },
       {
         name: "description",
         content:
-          "Choose your Brooklyn barbershop, Park Slope or Downtown. Call the shop, get directions, or book your appointment online in seconds.",
+          "Call, email or visit Master Barber NYC: 169 7th Ave, Park Slope and 66 Bond St, Downtown Brooklyn. Open Sun-Fri 9 AM-7 PM. Book online anytime.",
       },
-      { property: "og:title", content: "Contact | Master Barber NYC" },
-      { property: "og:description", content: "Two Brooklyn shops. Call, get directions, or book online." },
+      { property: "og:title", content: "Contact Master Barber NYC | Park Slope & Downtown Brooklyn" },
+      { property: "og:description", content: "Call, email or visit Master Barber NYC: 169 7th Ave, Park Slope and 66 Bond St, Downtown Brooklyn. Open Sun-Fri 9 AM-7 PM. Book online anytime." },
       { property: "og:url", content: "https://www.masterbarbernyc.com/contact" },
       { property: "og:image", content: "https://www.masterbarbernyc.com/__l5e/assets-v1/fea6915e-fa05-47a9-bec3-aef514cf96bd/og-preview.webp" },
       { name: "twitter:image", content: "https://www.masterbarbernyc.com/__l5e/assets-v1/fea6915e-fa05-47a9-bec3-aef514cf96bd/og-preview.webp" },

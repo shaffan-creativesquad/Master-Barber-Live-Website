@@ -11,14 +11,14 @@ import { MapPin, Phone } from "lucide-react";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About Us | Brooklyn Barbershop | Master Barber NYC" },
+      { title: "About Master Barber NYC | Owner-Run Brooklyn Barbershop" },
       {
         name: "description",
         content:
-          "Isaac's owner-operated Brooklyn barbershop: precision cuts, straight-razor shaves and unhurried craft across two locations, open six days a week.",
+          "Meet Master Barber NYC: an owner-operated Brooklyn barbershop for 5+ years, known for precision cuts, straight-razor shaves and calm, unhurried service.",
       },
-      { property: "og:title", content: "About Master Barber NYC" },
-      { property: "og:description", content: "Owner-operated. 180+ members. Two Brooklyn locations. A cut above the rest." },
+      { property: "og:title", content: "About Master Barber NYC | Owner-Run Brooklyn Barbershop" },
+      { property: "og:description", content: "Meet Master Barber NYC: an owner-operated Brooklyn barbershop for 5+ years, known for precision cuts, straight-razor shaves and calm, unhurried service." },
       { property: "og:url", content: "https://www.masterbarbernyc.com/about" },
       { property: "og:image", content: "https://www.masterbarbernyc.com/__l5e/assets-v1/fea6915e-fa05-47a9-bec3-aef514cf96bd/og-preview.webp" },
       { name: "twitter:image", content: "https://www.masterbarbernyc.com/__l5e/assets-v1/fea6915e-fa05-47a9-bec3-aef514cf96bd/og-preview.webp" },
