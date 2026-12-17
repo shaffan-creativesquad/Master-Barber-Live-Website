@@ -244,26 +244,37 @@ function ParagraphContent({ text }: { text: string }) {
 }
 
 function NewBlocks({ blocks }: { blocks: NewBlock[] }) {
-  return (
-    <>
-      {blocks.map((block, i) => {
-        if (block.type === "section") {
-          return (
-            <div key={i}>
-              {block.heading && <h2 className="font-display text-2xl md:text-3xl">{block.heading}</h2>}
-              {block.paragraph && <ParagraphContent text={block.paragraph} />}
-            </div>
-          );
-        }
-        return (
-          <div key={i} className="border-l-2 border-gold pl-6">
-            <h3 className="font-semibold text-foreground">{block.question}</h3>
-            <p className="mt-2 leading-relaxed text-muted-foreground"><InlineContent text={block.answer} /></p>
-          </div>
+  const nodes: React.ReactNode[] = [];
+  let prevWasFaq = false;
+
+  blocks.forEach((block, i) => {
+    if (block.type === "faq") {
+      if (!prevWasFaq) {
+        nodes.push(
+          <h2 key={`faq-h-${i}`} className="font-display text-2xl md:text-3xl">
+            Frequently Asked Questions
+          </h2>
         );
-      })}
-    </>
-  );
+      }
+      nodes.push(
+        <div key={i} className="border-l-2 border-gold pl-6">
+          <h3 className="font-semibold text-foreground">{block.question}</h3>
+          <p className="mt-2 leading-relaxed text-muted-foreground"><InlineContent text={block.answer} /></p>
+        </div>
+      );
+      prevWasFaq = true;
+    } else {
+      nodes.push(
+        <div key={i}>
+          {block.heading && <h2 className="font-display text-2xl md:text-3xl">{block.heading}</h2>}
+          {block.paragraph && <ParagraphContent text={block.paragraph} />}
+        </div>
+      );
+      prevWasFaq = false;
+    }
+  });
+
+  return <>{nodes}</>;
 }
 
 function Blocks({ blocks }: { blocks: ArticleBlock[] }) {

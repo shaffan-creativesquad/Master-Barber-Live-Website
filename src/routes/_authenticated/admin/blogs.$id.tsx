@@ -190,6 +190,18 @@ function BlogEditPage() {
     setForm((f) => ({ ...f, blocks: f.blocks.filter((_, i) => i !== index) }));
   }
 
+  function insertBlock(atIndex: number, type: "section" | "faq") {
+    setForm((f) => {
+      const blocks = [...f.blocks];
+      blocks.splice(atIndex, 0,
+        type === "section"
+          ? { type: "section", heading: "", paragraph: "" }
+          : { type: "faq", question: "", answer: "" }
+      );
+      return { ...f, blocks };
+    });
+  }
+
   async function handleUpload(file: File) {
     setUploading(true);
     setErr(null);
@@ -342,63 +354,67 @@ function BlogEditPage() {
         {/* Block Editor */}
         <div>
           <div className="block text-[10px] uppercase tracking-[0.24em] text-cream/60 mb-3">Content</div>
-          <div className="space-y-4">
-            {form.blocks.map((block, i) => (
-              <div key={i} className="rounded-sm border border-white/15 bg-black/20 p-4">
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-[9px] uppercase tracking-[0.28em] text-gold/70">
-                    {block.type === "section" ? "Section" : "FAQ"}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => removeBlock(i)}
-                    className="text-cream/30 hover:text-red-400 transition"
-                    aria-label="Delete block"
-                  >
-                    <Trash2 className="h-4 w-4" />
-                  </button>
-                </div>
-                {block.type === "section" ? (
-                  <div className="space-y-3">
-                    <input
-                      value={block.heading}
-                      onChange={(e) => updateBlock(i, { heading: e.target.value })}
-                      placeholder="Section heading"
-                      className="w-full rounded-sm border border-white/15 bg-black/40 px-3 py-2 text-sm text-cream placeholder:text-cream/30 focus:outline-none focus:border-gold/40"
-                    />
-                    <textarea
-                      value={block.paragraph}
-                      onChange={(e) => updateBlock(i, { paragraph: e.target.value })}
-                      onPaste={makePasteHandler(i, "paragraph", updateBlock)}
-                      rows={4}
-                      placeholder={"Section paragraph…\n\nFor a list:\n- Item one\n- Item two"}
-                      className="w-full rounded-sm border border-white/15 bg-black/40 px-3 py-2 text-sm text-cream placeholder:text-cream/30 focus:outline-none focus:border-gold/40 resize-y"
-                    />
-                    <p className="text-[10px] text-cream/30">Subheading: <code className="bg-white/10 px-1">## </code> · Bullet: <code className="bg-white/10 px-1">- </code> · Link: <code className="bg-white/10 px-1">[text](url)</code> · Paste from Google Docs — links auto-captured</p>
-                  </div>
-                ) : (
-                  <div className="space-y-3">
-                    <input
-                      value={block.question}
-                      onChange={(e) => updateBlock(i, { question: e.target.value })}
-                      placeholder="Question"
-                      className="w-full rounded-sm border border-white/15 bg-black/40 px-3 py-2 text-sm text-cream placeholder:text-cream/30 focus:outline-none focus:border-gold/40"
-                    />
-                    <textarea
-                      value={block.answer}
-                      onChange={(e) => updateBlock(i, { answer: e.target.value })}
-                      onPaste={makePasteHandler(i, "answer", updateBlock)}
-                      rows={3}
-                      placeholder="Answer…"
-                      className="w-full rounded-sm border border-white/15 bg-black/40 px-3 py-2 text-sm text-cream placeholder:text-cream/30 focus:outline-none focus:border-gold/40 resize-y"
-                    />
-                  </div>
-                )}
-              </div>
-            ))}
+          <div>
             {form.blocks.length === 0 && (
               <p className="text-xs text-cream/30 text-center py-4">No content blocks yet. Add a section or FAQ below.</p>
             )}
+            {form.blocks.map((block, i) => (
+              <div key={i}>
+                {/* Insert row before each block */}
+                <InsertRow onInsert={(type) => insertBlock(i, type)} />
+                <div className="rounded-sm border border-white/15 bg-black/20 p-4">
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="text-[9px] uppercase tracking-[0.28em] text-gold/70">
+                      {block.type === "section" ? "Section" : "FAQ"}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => removeBlock(i)}
+                      className="text-cream/30 hover:text-red-400 transition"
+                      aria-label="Delete block"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </button>
+                  </div>
+                  {block.type === "section" ? (
+                    <div className="space-y-3">
+                      <input
+                        value={block.heading}
+                        onChange={(e) => updateBlock(i, { heading: e.target.value })}
+                        placeholder="Section heading"
+                        className="w-full rounded-sm border border-white/15 bg-black/40 px-3 py-2 text-sm text-cream placeholder:text-cream/30 focus:outline-none focus:border-gold/40"
+                      />
+                      <textarea
+                        value={block.paragraph}
+                        onChange={(e) => updateBlock(i, { paragraph: e.target.value })}
+                        onPaste={makePasteHandler(i, "paragraph", updateBlock)}
+                        rows={4}
+                        placeholder={"Section paragraph…\n\nFor a list:\n- Item one\n- Item two"}
+                        className="w-full rounded-sm border border-white/15 bg-black/40 px-3 py-2 text-sm text-cream placeholder:text-cream/30 focus:outline-none focus:border-gold/40 resize-y"
+                      />
+                      <p className="text-[10px] text-cream/30">Subheading: <code className="bg-white/10 px-1">## </code> · Bullet: <code className="bg-white/10 px-1">- </code> · Link: <code className="bg-white/10 px-1">[text](url)</code> · Paste from Google Docs — links auto-captured</p>
+                    </div>
+                  ) : (
+                    <div className="space-y-3">
+                      <input
+                        value={block.question}
+                        onChange={(e) => updateBlock(i, { question: e.target.value })}
+                        placeholder="Question"
+                        className="w-full rounded-sm border border-white/15 bg-black/40 px-3 py-2 text-sm text-cream placeholder:text-cream/30 focus:outline-none focus:border-gold/40"
+                      />
+                      <textarea
+                        value={block.answer}
+                        onChange={(e) => updateBlock(i, { answer: e.target.value })}
+                        onPaste={makePasteHandler(i, "answer", updateBlock)}
+                        rows={3}
+                        placeholder="Answer…"
+                        className="w-full rounded-sm border border-white/15 bg-black/40 px-3 py-2 text-sm text-cream placeholder:text-cream/30 focus:outline-none focus:border-gold/40 resize-y"
+                      />
+                    </div>
+                  )}
+                </div>
+              </div>
+            ))}
           </div>
           <div className="mt-3 flex gap-2">
             <button
@@ -490,6 +506,49 @@ function BlogEditPage() {
           )}
         </div>
       </div>
+    </div>
+  );
+}
+
+function InsertRow({ onInsert }: { onInsert: (type: "section" | "faq") => void }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="group relative flex items-center gap-2 py-1.5">
+      <div className="h-px flex-1 bg-white/8 group-hover:bg-white/15 transition" />
+      {open ? (
+        <>
+          <button
+            type="button"
+            onClick={() => { onInsert("section"); setOpen(false); }}
+            className="rounded-sm border border-white/20 bg-black/60 px-2 py-0.5 text-[10px] uppercase tracking-widest text-cream/60 hover:border-gold/40 hover:text-gold transition"
+          >
+            + Section
+          </button>
+          <button
+            type="button"
+            onClick={() => { onInsert("faq"); setOpen(false); }}
+            className="rounded-sm border border-white/20 bg-black/60 px-2 py-0.5 text-[10px] uppercase tracking-widest text-cream/60 hover:border-gold/40 hover:text-gold transition"
+          >
+            + FAQ
+          </button>
+          <button
+            type="button"
+            onClick={() => setOpen(false)}
+            className="text-cream/30 hover:text-cream/60 transition text-xs px-1"
+          >
+            ✕
+          </button>
+        </>
+      ) : (
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          className="opacity-0 group-hover:opacity-100 transition rounded-full border border-white/20 bg-black/60 px-2 py-0.5 text-[10px] text-cream/50 hover:border-gold/40 hover:text-gold"
+        >
+          + Insert
+        </button>
+      )}
+      <div className="h-px flex-1 bg-white/8 group-hover:bg-white/15 transition" />
     </div>
   );
 }
