@@ -11,20 +11,14 @@ import { SITE_IMAGES } from "@/lib/site-images";
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
-      { title: "Services & Pricing | Master Barber NYC" },
-      {
-        name: "description",
-        content:
-          "Signature haircuts from $35, hot towel shaves, beard work, and a $49/month unlimited membership at Brooklyn's Master Barber NYC.",
-      },
-      { property: "og:title", content: "Services & Pricing | Master Barber NYC" },
-      {
-        property: "og:description",
-        content: "Every service on the menu with real prices, no upsells at the chair.",
-      },
+      { title: "Barber Services & Prices in Brooklyn | Master Barber NYC" },
+      { name: "description", content: "Haircuts, skin fades, beard trims and hot towel shaves in Brooklyn, $20 to $70. Plus unlimited haircut memberships from $59.99 a month." },
+      { property: "og:title", content: "Barber Services & Prices in Brooklyn | Master Barber NYC" },
+      { property: "og:description", content: "Haircuts, skin fades, beard trims and hot towel shaves in Brooklyn, $20 to $70. Plus unlimited haircut memberships from $59.99 a month." },
       { property: "og:url", content: "https://www.masterbarbernyc.com/services" },
       { property: "og:image", content: "https://www.masterbarbernyc.com/__l5e/assets-v1/fea6915e-fa05-47a9-bec3-aef514cf96bd/og-preview.webp" },
       { name: "twitter:image", content: "https://www.masterbarbernyc.com/__l5e/assets-v1/fea6915e-fa05-47a9-bec3-aef514cf96bd/og-preview.webp" },
+      { name: "keywords", content: "barber services Brooklyn" },
     ],
     links: [{ rel: "canonical", href: "https://www.masterbarbernyc.com/services" }],
     scripts: [

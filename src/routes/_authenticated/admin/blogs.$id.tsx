@@ -33,6 +33,7 @@ type FormState = {
   read_time: string;
   meta_title: string;
   meta_description: string;
+  focus_keyword: string;
 };
 
 const EMPTY: FormState = {
@@ -46,6 +47,7 @@ const EMPTY: FormState = {
   read_time: "5 min",
   meta_title: "",
   meta_description: "",
+  focus_keyword: "",
 };
 
 function parseBlocks(content_md: string): ContentBlock[] {
@@ -149,6 +151,7 @@ function BlogEditPage() {
           read_time: post.read_time,
           meta_title: post.meta_title ?? "",
           meta_description: post.meta_description ?? "",
+          focus_keyword: (post as any).focus_keyword ?? "",
         });
       })
       .catch((e) => setErr(e instanceof Error ? e.message : String(e)))
@@ -246,6 +249,7 @@ function BlogEditPage() {
             read_time: form.read_time,
             meta_title: form.meta_title || null,
             meta_description: form.meta_description || null,
+            focus_keyword: form.focus_keyword || null,
           },
         },
       });
@@ -460,6 +464,15 @@ function BlogEditPage() {
         {/* SEO */}
         <div className="rounded-sm border border-white/10 bg-white/[0.02] p-5 space-y-4">
           <div className="text-[10px] uppercase tracking-[0.28em] text-gold/60">SEO</div>
+          <Field label="Focus Keyword" hint="Primary search term this post targets (e.g. 'barbershop Brooklyn').">
+            <input
+              value={form.focus_keyword}
+              onChange={(e) => set("focus_keyword", e.target.value)}
+              maxLength={80}
+              placeholder="e.g. barbershop Brooklyn"
+              className="w-full rounded-sm border border-white/15 bg-black/40 px-3 py-2 text-sm text-cream placeholder:text-cream/30 focus:outline-none focus:border-gold/40"
+            />
+          </Field>
           <Field label="Meta Title" hint="Shown in browser tab and Google results. Leave blank to use post title.">
             <input
               value={form.meta_title}

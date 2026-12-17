@@ -21,6 +21,7 @@ export const Route = createFileRoute("/contact")({
       { name: "twitter:image", content: "https://www.masterbarbernyc.com/__l5e/assets-v1/fea6915e-fa05-47a9-bec3-aef514cf96bd/og-preview.webp" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "keywords", content: "barbershop near me Brooklyn" },
     ],
     links: [{ rel: "canonical", href: "https://www.masterbarbernyc.com/contact" }],
     scripts: [

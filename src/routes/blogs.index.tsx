@@ -37,6 +37,7 @@ export const Route = createFileRoute("/blogs/")({
       { property: "og:title", content: "Men's Grooming Tips & Haircut Advice | Master Barber NYC" },
       { property: "og:url", content: "https://www.masterbarbernyc.com/blogs" },
       { property: "og:image", content: "https://www.masterbarbernyc.com/__l5e/assets-v1/fea6915e-fa05-47a9-bec3-aef514cf96bd/og-preview.webp" },
+      { name: "keywords", content: "men's grooming tips" },
     ],
     links: [{ rel: "canonical", href: "https://www.masterbarbernyc.com/blogs" }],
   }),

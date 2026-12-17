@@ -23,6 +23,7 @@ export const Route = createFileRoute("/service-area")({
       { property: "og:url", content: "https://www.masterbarbernyc.com/service-area" },
       { property: "og:image", content: "https://www.masterbarbernyc.com/__l5e/assets-v1/fea6915e-fa05-47a9-bec3-aef514cf96bd/og-preview.webp" },
       { name: "twitter:image", content: "https://www.masterbarbernyc.com/__l5e/assets-v1/fea6915e-fa05-47a9-bec3-aef514cf96bd/og-preview.webp" },
+      { name: "keywords", content: "barber near Park Slope" },
     ],
     links: [{ rel: "canonical", href: "https://www.masterbarbernyc.com/service-area" }],
     scripts: [

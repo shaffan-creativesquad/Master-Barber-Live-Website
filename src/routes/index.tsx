@@ -22,21 +22,14 @@ import {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Master Barber NYC | Brooklyn's Premium Barbershop" },
-      {
-        name: "description",
-        content:
-          `Master Barber NYC, Brooklyn's high-end barbershop with two locations. Precision cuts, hot towel shaves and unlimited-cut memberships from ${membershipFromPrice()}/month.`,
-      },
-      { property: "og:title", content: "Master Barber NYC | Brooklyn's Premium Barbershop" },
-      {
-        property: "og:description",
-        content:
-          `Master Barber NYC, Brooklyn's high-end barbershop with two locations. Precision cuts, hot towel shaves and unlimited-cut memberships from ${membershipFromPrice()}/month.`,
-      },
+      { title: "Brooklyn Barbershop in Park Slope & Downtown | Master Barber" },
+      { name: "description", content: "Owner-run Brooklyn barbershop in Park Slope and Downtown. Skin fades, scissor cuts, beard trims and hot towel shaves from $20. Book online today." },
+      { property: "og:title", content: "Brooklyn Barbershop in Park Slope & Downtown | Master Barber" },
+      { property: "og:description", content: "Owner-run Brooklyn barbershop in Park Slope and Downtown. Skin fades, scissor cuts, beard trims and hot towel shaves from $20. Book online today." },
       { property: "og:url", content: "https://www.masterbarbernyc.com/" },
       { property: "og:image", content: "https://www.masterbarbernyc.com/__l5e/assets-v1/fea6915e-fa05-47a9-bec3-aef514cf96bd/og-preview.webp" },
       { name: "twitter:image", content: "https://www.masterbarbernyc.com/__l5e/assets-v1/fea6915e-fa05-47a9-bec3-aef514cf96bd/og-preview.webp" },
+      { name: "keywords", content: "barbershop Brooklyn" },
     ],
     links: [
       { rel: "canonical", href: "https://www.masterbarbernyc.com/" },

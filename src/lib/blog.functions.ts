@@ -16,6 +16,7 @@ export type DbPost = {
   read_time: string;
   meta_title: string | null;
   meta_description: string | null;
+  focus_keyword: string | null;
   published_at: string | null;
   created_at: string;
   updated_at: string;
@@ -132,6 +133,7 @@ const PostInput = z.object({
   read_time: z.string().default("5 min"),
   meta_title: z.string().nullable().default(null),
   meta_description: z.string().nullable().default(null),
+  focus_keyword: z.string().nullable().default(null),
 });
 
 export const upsertBlogPost = createServerFn({ method: "POST" })
@@ -153,6 +155,7 @@ export const upsertBlogPost = createServerFn({ method: "POST" })
       read_time: post.read_time,
       meta_title: post.meta_title || null,
       meta_description: post.meta_description || null,
+      focus_keyword: post.focus_keyword || null,
       updated_at: new Date().toISOString(),
     };
 

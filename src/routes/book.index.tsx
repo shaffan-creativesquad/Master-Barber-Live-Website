@@ -25,6 +25,7 @@ export const Route = createFileRoute("/book/")({
       { property: "og:title", content: "Book a Barber Appointment in Brooklyn | Master Barber NYC" },
       { property: "og:description", content: "Book your haircut, beard trim or hot towel shave online in under a minute. Choose Park Slope or Downtown Brooklyn, your barber and a time." },
       { property: "og:url", content: "https://www.masterbarbernyc.com/book" },
+      { name: "keywords", content: "book barber appointment Brooklyn" },
     ],
     links: [{ rel: "canonical", href: "https://www.masterbarbernyc.com/book" }],
   }),

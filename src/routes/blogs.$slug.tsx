@@ -32,10 +32,12 @@ export const Route = createFileRoute("/blogs/$slug")({
       ? (loaderData.post.meta_description || loaderData.post.excerpt)
       : loaderData.article.excerpt;
     const ogTitle = loaderData.source === "db" ? loaderData.post.title : loaderData.article.title;
+    const focusKeyword = loaderData.source === "db" ? loaderData.post.focus_keyword : null;
     return {
       meta: [
         { title: title },
         { name: "description", content: description },
+        ...(focusKeyword ? [{ name: "keywords", content: focusKeyword }] : []),
         { property: "og:title", content: ogTitle },
         { property: "og:description", content: description },
         { property: "og:type", content: "article" },
