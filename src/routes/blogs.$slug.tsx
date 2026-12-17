@@ -20,16 +20,24 @@ export const Route = createFileRoute("/blogs/$slug")({
     return { source: "static", article };
   },
   head: ({ loaderData, params }) => {
-    if (!loaderData) return { meta: [{ title: "Article Unavailable | Master Barber NYC" }, { name: "robots", content: "noindex" }] };
     const url = `${SITE}/blogs/${params.slug}`;
-    const title = loaderData.source === "db" ? loaderData.post.title : loaderData.article.title;
-    const excerpt = loaderData.source === "db" ? loaderData.post.excerpt : loaderData.article.excerpt;
+    if (!loaderData) return {
+      meta: [{ title: "Article Unavailable | Master Barber NYC" }, { name: "robots", content: "noindex" }],
+      links: [{ rel: "canonical", href: url }],
+    };
+    const title = loaderData.source === "db"
+      ? (loaderData.post.meta_title || loaderData.post.title)
+      : loaderData.article.title;
+    const description = loaderData.source === "db"
+      ? (loaderData.post.meta_description || loaderData.post.excerpt)
+      : loaderData.article.excerpt;
+    const ogTitle = loaderData.source === "db" ? loaderData.post.title : loaderData.article.title;
     return {
       meta: [
         { title: `${title} | Master Barber NYC Journal` },
-        { name: "description", content: excerpt },
-        { property: "og:title", content: title },
-        { property: "og:description", content: excerpt },
+        { name: "description", content: description },
+        { property: "og:title", content: ogTitle },
+        { property: "og:description", content: description },
         { property: "og:type", content: "article" },
         { property: "og:url", content: url },
         { property: "og:image", content: loaderData.source === "db" && loaderData.post.cover_url ? loaderData.post.cover_url : OG_IMAGE },
