@@ -31,6 +31,8 @@ type FormState = {
   status: "draft" | "published";
   author: string;
   read_time: string;
+  meta_title: string;
+  meta_description: string;
 };
 
 const EMPTY: FormState = {
@@ -42,6 +44,8 @@ const EMPTY: FormState = {
   status: "draft",
   author: "Master Barber NYC",
   read_time: "5 min",
+  meta_title: "",
+  meta_description: "",
 };
 
 function parseBlocks(content_md: string): ContentBlock[] {
@@ -92,6 +96,8 @@ function BlogEditPage() {
           status: post.status as "draft" | "published",
           author: post.author,
           read_time: post.read_time,
+          meta_title: post.meta_title ?? "",
+          meta_description: post.meta_description ?? "",
         });
       })
       .catch((e) => setErr(e instanceof Error ? e.message : String(e)))
@@ -175,6 +181,8 @@ function BlogEditPage() {
             status: status ?? form.status,
             author: form.author,
             read_time: form.read_time,
+            meta_title: form.meta_title || null,
+            meta_description: form.meta_description || null,
           },
         },
       });
@@ -375,6 +383,32 @@ function BlogEditPage() {
               placeholder="5 min"
               className="w-full rounded-sm border border-white/15 bg-black/40 px-3 py-2 text-sm text-cream placeholder:text-cream/30 focus:outline-none focus:border-gold/40 w-full"
             />
+          </Field>
+        </div>
+
+        {/* SEO */}
+        <div className="rounded-sm border border-white/10 bg-white/[0.02] p-5 space-y-4">
+          <div className="text-[10px] uppercase tracking-[0.28em] text-gold/60">SEO</div>
+          <Field label="Meta Title" hint="Shown in browser tab and Google results. Leave blank to use post title.">
+            <input
+              value={form.meta_title}
+              onChange={(e) => set("meta_title", e.target.value)}
+              maxLength={70}
+              placeholder={form.title || "Post title"}
+              className="w-full rounded-sm border border-white/15 bg-black/40 px-3 py-2 text-sm text-cream placeholder:text-cream/30 focus:outline-none focus:border-gold/40"
+            />
+            <p className="mt-1 text-right text-[10px] text-cream/30">{form.meta_title.length}/70</p>
+          </Field>
+          <Field label="Meta Description" hint="Shown below the title in Google results. Aim for 120–160 characters.">
+            <textarea
+              value={form.meta_description}
+              onChange={(e) => set("meta_description", e.target.value)}
+              rows={3}
+              maxLength={160}
+              placeholder={form.excerpt || "A brief description for search engines…"}
+              className="w-full rounded-sm border border-white/15 bg-black/40 px-3 py-2 text-sm text-cream placeholder:text-cream/30 focus:outline-none focus:border-gold/40 resize-none"
+            />
+            <p className="mt-1 text-right text-[10px] text-cream/30">{form.meta_description.length}/160</p>
           </Field>
         </div>
 

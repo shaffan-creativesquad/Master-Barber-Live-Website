@@ -14,6 +14,8 @@ export type DbPost = {
   status: string;
   author: string;
   read_time: string;
+  meta_title: string | null;
+  meta_description: string | null;
   published_at: string | null;
   created_at: string;
   updated_at: string;
@@ -128,6 +130,8 @@ const PostInput = z.object({
   status: z.enum(["draft", "published"]).default("draft"),
   author: z.string().default("Master Barber NYC"),
   read_time: z.string().default("5 min"),
+  meta_title: z.string().nullable().default(null),
+  meta_description: z.string().nullable().default(null),
 });
 
 export const upsertBlogPost = createServerFn({ method: "POST" })
@@ -147,6 +151,8 @@ export const upsertBlogPost = createServerFn({ method: "POST" })
       status: post.status,
       author: post.author,
       read_time: post.read_time,
+      meta_title: post.meta_title || null,
+      meta_description: post.meta_description || null,
       updated_at: new Date().toISOString(),
     };
 
