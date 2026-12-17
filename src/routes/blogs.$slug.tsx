@@ -233,7 +233,7 @@ function ParagraphContent({ text }: { text: string }) {
     <div className="mt-4 space-y-3">
       {chunks.map((chunk, i) =>
         chunk.kind === "subheading" ? (
-          <h3 key={i} className="text-xl md:text-2xl font-semibold text-foreground">{chunk.value}</h3>
+          <h3 key={i} className="text-xl md:text-2xl font-semibold text-foreground" style={{ fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{chunk.value}</h3>
         ) : chunk.kind === "list" ? (
           <ul key={i} className="space-y-2 pl-1">
             {chunk.items.map((item, j) => (
@@ -259,14 +259,14 @@ function NewBlocks({ blocks }: { blocks: NewBlock[] }) {
     if (block.type === "faq") {
       if (!prevWasFaq) {
         nodes.push(
-          <h2 key={`faq-h-${i}`} className="text-2xl md:text-3xl font-semibold text-foreground">
+          <h2 key={`faq-h-${i}`} className="text-2xl md:text-3xl font-semibold text-foreground" style={{ fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
             Frequently Asked Questions
           </h2>
         );
       }
       nodes.push(
         <div key={i} className="border-l-2 border-gold pl-6">
-          <h3 className="font-semibold text-foreground">{block.question}</h3>
+          <h3 className="font-semibold text-foreground" style={{ fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{block.question}</h3>
           <p className="mt-2 leading-relaxed text-muted-foreground"><InlineContent text={block.answer} /></p>
         </div>
       );
@@ -274,7 +274,7 @@ function NewBlocks({ blocks }: { blocks: NewBlock[] }) {
     } else {
       nodes.push(
         <div key={i}>
-          {block.heading && <h2 className="text-2xl md:text-3xl font-semibold text-foreground">{block.heading}</h2>}
+          {block.heading && <h2 className="text-2xl md:text-3xl font-semibold text-foreground" style={{ fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{block.heading}</h2>}
           {block.paragraph && <ParagraphContent text={block.paragraph} />}
         </div>
       );
