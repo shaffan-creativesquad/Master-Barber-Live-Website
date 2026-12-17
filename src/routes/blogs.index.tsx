@@ -80,7 +80,7 @@ function BlogsPage() {
                       decoding="async"
                       width={800}
                       height={600}
-                      className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.02]"
+                      className="h-full w-full object-contain transition duration-700 group-hover:scale-[1.02]"
                     />
                   ) : (
                     <div className="h-full w-full bg-gradient-to-br from-gold/10 to-transparent" />
