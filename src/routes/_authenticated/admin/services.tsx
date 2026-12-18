@@ -70,7 +70,7 @@ function ServicesPage() {
           </thead>
           <tbody className="divide-y divide-white/5">
             {busy && <tr><td colSpan={6} className="px-4 py-6 text-center text-cream/50"><Loader2 className="inline h-4 w-4 animate-spin" /></td></tr>}
-            {rows.map((s) => (
+            {rows.filter((s) => s.name !== "First Haircut").map((s) => (
               <tr key={s.id} className="hover:bg-white/5">
                 <td className="px-4 py-3">{s.name}<div className="text-xs text-cream/50">{s.description}</div></td>
                 <td className="px-4 py-3 capitalize">{s.category}</td>
