@@ -431,7 +431,7 @@ export const getAdminConfig = createServerFn({ method: "GET" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const [locations, services, barbers, barberLocs, schedules, settings, holidays, timeOff] = await Promise.all([
       supabaseAdmin.from("locations").select("*").order("sort_order"),
-      supabaseAdmin.from("services").select("*").order("sort_order"),
+      supabaseAdmin.from("services").select("*").order("sort_order").neq("name", "First Haircut"),
       supabaseAdmin.from("barbers").select("*").order("sort_order"),
       supabaseAdmin.from("barber_locations").select("*"),
       supabaseAdmin.from("barber_schedules").select("*"),
